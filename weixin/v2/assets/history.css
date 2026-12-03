@@ -1,0 +1,48 @@
+.ht{--ht-navy:#081c2f;--ht-panel:#102b42;--ht-line:#344e63;--ht-dim:#bccedc;--ht-red:#ff646f;background:var(--ht-navy);color:#f1f6fa}
+.ht *, .ht *::before,.ht *::after{box-sizing:border-box}
+.ht [hidden]{display:none!important}
+.ht .ht-hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid #3a5164;background:#10293f}
+.ht-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#091d31 1%,rgba(12,33,53,.93) 33%,rgba(8,26,44,.48) 76%,rgba(8,26,44,.36)),url('/ask-focusmedia/weixin/v2/assets/brand-city.webp') center 60%/cover}
+.ht-hero-in{min-height:clamp(210px,19vw,290px);display:flex;align-items:center;justify-content:space-between;gap:25px;padding-block:28px}
+.ht h1,.ht h2,.ht p,.ht blockquote{margin:0}
+.ht-hero h1{font-size:clamp(2.4rem,4.2vw,4.1rem);line-height:1.08;letter-spacing:-.055em;font-weight:640;color:white}
+.ht-hero-in>div>p{font-variant-numeric:tabular-nums;color:#d1dfeb;margin-top:14px;letter-spacing:.05em}
+.ht-crumb{display:flex;align-items:center;gap:10px;font-size:.84rem;color:var(--ht-dim);margin-bottom:20px}
+.ht a{color:inherit;text-decoration:none}
+.ht :is(a,button,summary):focus-visible{outline:3px solid #ff838e;outline-offset:4px}
+.ht-crumb a:hover,.ht-proof a:hover,.ht-report:hover{text-decoration:underline;text-underline-offset:4px}
+.ht-mark{display:block;width:clamp(83px,10vw,140px);height:auto;filter:brightness(0) invert(1);align-self:flex-start;margin-top:6px}
+.ht-body{padding-block:clamp(27px,3.4vw,50px) clamp(46px,6vw,90px)}
+.ht-decades,.ht-rail,.ht-travel{display:flex;align-items:center;flex-wrap:wrap}
+.ht-decades{gap:8px 12px}
+.ht-decade{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;min-height:39px;border:1px solid var(--ht-line);border-radius:2px;color:var(--ht-dim)!important;font-weight:570;font-size:.9rem;transition:background .16s,color .16s,border-color .16s}
+.ht-decade[aria-current=true],.ht-decade:hover,.ht-decade:focus-visible{background:#263b4e;border-color:#839cad;color:white!important}
+.ht-rail{column-gap:0;row-gap:16px;margin:23px 0 24px;align-items:end}
+.ht-tab{isolation:isolate;display:flex;position:relative;align-items:center;flex-direction:column;text-align:center;min-width:78px;padding:5px 8px 4px;font-size:.95rem;font-weight:560;color:var(--ht-dim)!important;line-height:1.6;font-variant-numeric:tabular-nums}
+.ht-tab:before{content:"";position:absolute;z-index:-1;height:1px;background:var(--ht-line);top:12px;left:0;right:0}
+.ht-tab i{display:block;box-sizing:border-box;width:15px;height:15px;border-radius:50%;background:#142d42;border:2px solid #8094a6;margin-bottom:6px;transition:transform .18s,background .18s,border-color .18s}
+.ht-tab span{display:block;transform-origin:center 48%;transition:transform .18s,color .18s}
+.ht-tab[aria-selected=true],.ht-tab:where(:hover,:focus-visible){color:#ff9ba3!important}
+.ht-tab[aria-selected=true] span,.ht-tab:where(:hover,:focus-visible) span{transform:scale(1.15);font-weight:680}
+.ht-tab[aria-selected=true] i,.ht-tab:where(:hover,:focus-visible) i{transform:scale(1.25);border-color:var(--ht-red);background:var(--ht-red);box-shadow:0 0 0 4px rgba(255,100,111,.14)}
+.ht-event{display:grid;grid-template-columns:minmax(145px,.62fr) minmax(0,1.38fr);gap:clamp(20px,4.5vw,80px);align-items:start;background:linear-gradient(125deg,#142e43,#0e2539);border-top:1px solid #486074;border-left:3px solid #e74754;padding:clamp(24px,3.8vw,57px);margin-bottom:18px;scroll-margin-top:205px;min-height:235px}
+.ht.is-interactive .ht-event{margin-bottom:0}
+.ht.is-interactive .ht-event:not([hidden]) .ht-copy{animation:ht-appear .20s ease-out}
+@keyframes ht-appear{from{opacity:.62;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.ht-date{overflow-wrap:anywhere;color:#f4f8fa;letter-spacing:-.08em;font-size:clamp(2.8rem,4.85vw,5.1rem);line-height:.98;font-weight:540;font-variant-numeric:tabular-nums}
+.ht-date time{display:block}
+.ht-copy h2{font-size:clamp(1.45rem,2.35vw,2.2rem);line-height:1.22;letter-spacing:-.035em;font-weight:620;margin:0 0 13px;color:white}
+.ht-copy>p{line-height:1.8;font-size:clamp(1rem,1.23vw,1.12rem);color:#dce7ef;max-width:46em}
+.ht-copy .ht-aside{color:#bbccd9;margin-top:13px;font-size:.97rem}
+.ht-aside span{font-variant-numeric:tabular-nums;color:#f5a0a9;font-weight:620;margin-right:9px}
+.ht .ht-report{display:inline-block;font-size:.89rem;color:#e0edf5;margin-top:12px;border-bottom:1px solid #839bad}
+.ht-proof{margin-top:19px;border-top:1px solid #324b60;padding-top:11px}
+.ht-proof summary{cursor:pointer;width:max-content;max-width:100%;font-size:.88rem;color:#c5d6e2}
+.ht-proof-row{padding-top:13px}.ht-proof-row a{font-size:.81rem;color:#f8b3b9}.ht-proof-row blockquote{line-height:1.65;color:#d6e3eb;font-size:.94rem;white-space:pre-line}
+.ht-travel{margin-top:15px;justify-content:space-between;gap:12px}
+.ht-travel button{cursor:pointer;min-height:42px;padding:7px 15px;background:#10283c;border:1px solid #496176;border-radius:2px;color:#ebf3f9;font:inherit;font-size:.89rem}
+.ht-travel button:disabled{opacity:.38;cursor:default}.ht-travel button:where(:hover,:focus-visible):not(:disabled){border-color:#fb7984;background:#263549}
+@media(max-width:730px){.ht-rail{gap:7px 0}.ht-tab{min-width:67px;font-size:.9rem}.ht-event{grid-template-columns:1fr;gap:19px;min-height:0}.ht-date{font-size:clamp(2.8rem,7vw,3.5rem)}.ht-body{padding-top:24px}.ht-hero-in{min-height:190px}}
+@media(max-width:480px){.ht-hero-in{min-height:170px;align-items:center}.ht-mark{width:79px;margin-top:4px}.ht-crumb{margin-bottom:15px}.ht-hero h1{font-size:2.25rem}.ht-hero-in>div>p{margin-top:10px}.ht-tab{flex-basis:25%;min-width:0;font-size:.86rem}.ht-decade{padding:5px 10px}.ht-rail{margin:19px 0}.ht-event{padding:22px 18px}.ht-decades{gap:7px}.ht-travel button{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){.ht *{animation:none!important;transition:none!important}.ht-tab:where(:hover,:focus-visible) span,.ht-tab[aria-selected=true] span,.ht-tab:where(:hover,:focus-visible) i,.ht-tab[aria-selected=true] i{transform:none}}
+@media print{.ht-mark,.ht-decades,.ht-rail,.ht-travel{display:none!important}.ht .ht-event[hidden]{display:grid!important}.ht-hero:before{display:none}.ht .ht-event,.ht .ht-hero,.ht{background:white!important;color:black!important}.ht .ht-copy h2,.ht .ht-date,.ht .ht-copy p{color:black!important}.ht-event{break-inside:avoid;min-height:0}}

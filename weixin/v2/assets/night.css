@@ -1,0 +1,102 @@
+:root {
+  color-scheme: dark;
+  --paper: #0e2946;
+  --navy: #0b213a;
+  --ink: #f1f6fb;
+  --muted: #b9cddd;
+  --line: #365876;
+}
+.v-site { background: var(--paper); }
+.v-headline h1 {font-size:clamp(42px,4.05vw,76px);line-height:1.18;letter-spacing:-.045em}
+.v-headline h1 span {display:block}
+.v-headline h1 span:last-child {font-weight:680}
+.v-foot-main p span {display:block}
+.v-hero-shade {background:linear-gradient(90deg,#071b38a6,transparent 64%),linear-gradient(0deg,#0c254377,transparent 46%)}
+.v-askbox button svg {transition:transform .18s}
+.v-askbox button:hover svg {transform:translateY(-2px)}
+.v-world-preview {background:#112e4b}
+.v-world-preview .v-place {border-radius:2px}
+.v-stat-section {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#123655;color:#eff7ff;padding:clamp(48px,6vw,96px) 0;
+  border-top:1px solid #809fb844;
+}
+.v-stat-section::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(95deg,#102e4bee 9%,#153854dc 48%,#13365cd6 100%),
+             url("/ask-focusmedia/weixin/v2/assets/brand-city.webp") center 58% / cover;
+}
+.v-stat-section .v-section-line {padding-bottom:clamp(28px,3.5vw,55px)}
+.v-stat-section h2 {font-size:clamp(26px,2.65vw,44px)}
+.v-stat-section .v-section-line a {color:#d9e7f4}
+.nf-primary,.nf-support {display:grid;margin:0;gap:clamp(20px,4vw,70px)}
+.nf-primary {grid-template-columns:1fr 1fr;padding-bottom:clamp(20px,3.5vw,55px)}
+.nf-item {min-width:0}
+.nf-item dt {font-weight:540;font-size:clamp(15px,1.24vw,21px);color:#dceaf4}
+.nf-item dd {margin:2px 0 0}
+.nf-item dd:not(.nf-context) {font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;font-weight:440;letter-spacing:-.073em;line-height:1.08;white-space:nowrap}
+.nf-primary .nf-item dd:not(.nf-context) {font-size:clamp(65px,7.8vw,140px)}
+.nf-item small {font-family:inherit;font-size:.31em;font-weight:540;letter-spacing:-.03em;margin-left:.23em}
+.nf-item .nf-context {font-size:.81rem;color:#b7cddd;margin-top:9px;line-height:1.5}
+.nf-support {grid-template-columns:repeat(3,1fr);border-top:1px solid #9bb2c777;padding-top:clamp(20px,2.5vw,39px);padding-bottom:clamp(24px,3vw,47px)}
+.nf-support .nf-item dd:not(.nf-context) {font-size:clamp(41px,4.2vw,77px);color:#e0effa}
+.nf-support dt {font-size:clamp(14px,1.05vw,18px)}
+.nf-sources {display:flex;gap:9px 25px;flex-wrap:wrap;align-items:center;border-top:1px solid #94abc94d;padding-top:15px;color:#bccfdf;font-size:12px}
+.nf-sources a {text-decoration:underline;text-decoration-color:#95b2c577;text-underline-offset:4px}
+.v-modal,.ac-reader {background:#173651;color:var(--ink);border:1px solid #5c7891}
+.v-split p,.v-contact article p {color:var(--muted)}
+.v-skip {background:#17446a;color:#fff!important}
+.v-primary {background:#b31732;border-radius:2px}
+.v-split .v-row-link:hover,.v-contact article>a:hover {color:#b8e3ff}
+.v-page-investors .sc {--sc-shade:#bdcfdd;--sc-line:#40607a;background:var(--paper);color:var(--ink)}
+.v-page-investors .sc-governance,.v-page-investors .sc-ir-filters {background:#183a58}
+.v-page-investors .sc-field,.v-page-investors .sc-search {color:#bfd4e4}
+.v-page-investors .sc-field select,.v-page-investors .sc-search input,.v-page-investors .sc-pagination button {background:#112c49;border:1px solid #60819b;color:#f0f7fc}
+.v-page-investors .sc-search input::placeholder {color:#a8c2d6}
+.v-page-investors .sc-ir-menu a:first-child,.v-page-investors .sc-doc-pdf span {color:#acd8ff}
+.v-page-investors .sc-doc-info a:hover,.v-page-investors .sc-link:hover,.v-page-investors .sc-gov-link:hover {color:#a4d8f8}
+.v-page-network .net-directory {padding-block:clamp(45px,5vw,84px)}
+.net-directory .np-kicker,.net-directory .net-note,.net-directory .np-credit,.net-directory .net-share span {color:var(--muted)}
+.net-directory .net-profile {color:var(--ink);border-color:var(--line)}
+.net-directory .net-filter {background:#183953;border-color:#6690ac}
+.net-directory .net-filter input,.net-directory .net-filter select,.net-share input {background:#0d2945;color:var(--ink);border-color:#5b7792}
+.net-directory .net-filter input::placeholder {color:#a9c1d3}
+.net-directory .net-options a,.net-directory .net-cities a,.net-share button {background:#17334f;color:#e7f3fc;border-color:#64839b}
+.net-directory .net-options a[aria-current=true],.net-directory .net-cities a[aria-current=true] {background:#36618a;border-color:#96bdda}
+.net-directory .net-link,.net-dir-head>a,.net-directory .net-contact a,.net-directory .np-credit a {color:#b6deff}
+.net-directory .net-pills li {background:#214866;color:#e7f6ff;border-color:#6d8da3}
+.net-directory .net-pills a:hover {text-decoration:underline}
+.net-city-art {overflow:hidden;background:#112e4b}
+.net-city-art img {width:100%;display:block;object-fit:cover}
+.net-directory .net-city-art {border-color:#365876}
+.net-feature strong {font-size:clamp(18px,1.55vw,27px)}
+.ac-reader>header,.ac-reader #ac-reader-text {background:#153653;color:#eef6fc}
+.ac-reader #ac-reader-text p,.ac-reader #ac-reader-text a {color:#d2e9fa}
+@media(max-width:620px) {
+  .v-headline h1 {font-size:clamp(29px,7.8vw,47px);line-height:1.27}
+  html[lang=en] .v-headline h1 {font-size:clamp(36px,9.7vw,56px)}
+  .nf-primary {gap:14px}
+  .nf-primary .nf-item dd:not(.nf-context) {font-size:clamp(41px,10.6vw,67px)}
+  .nf-primary dt {font-size:clamp(13px,3.65vw,16px)}
+  .nf-item .nf-context {font-size:10px;max-width:22em}
+  .nf-support {gap:12px}
+  .nf-support dt {font-size:12px}
+  .nf-support .nf-item dd:not(.nf-context) {font-size:clamp(25px,7vw,42px)}
+  .nf-sources {gap:6px 18px;font-size:11px}
+  .nf-sources span {flex-basis:100%}
+}
+
+
+
+.v-headline h1 {font-size:clamp(37px,3.65vw,67px);line-height:1.27}
+html[lang=en] .v-headline h1 {font-size:clamp(31px,3.05vw,57px);line-height:1.16}
+@media(max-width:620px){
+  html[lang="zh-CN"] .v-headline h1 {font-size:clamp(17px,5.55vw,31px);line-height:1.48;letter-spacing:-.048em}
+  html[lang=en] .v-headline h1 {font-size:clamp(26px,6.5vw,37px);line-height:1.21;max-width:28ch;letter-spacing:-.045em}
+  html[lang=en] .v-headline h1 span+span {margin-top:.35em}
+}
+
+.v-skyline{display:contents}
+.v-hero-photo{object-position:88% 52%}
+.v-site img[src$="/brand-city.webp"]:not(.v-hero-photo){object-position:90% 52%}
+@media(max-width:620px){.v-hero-photo{object-position:50% 54%}}

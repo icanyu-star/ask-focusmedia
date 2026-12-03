@@ -1,0 +1,247 @@
+/* Lujiazui night photograph and the two states of the homepage conversation. */
+.home-page {
+  --night-header-height: 78px;
+}
+
+.home-page .masthead {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  color: white;
+  background: transparent;
+  border-bottom: 1px solid rgba(237, 246, 255, .24);
+}
+
+.home-page .masthead :is(a, summary) {
+  color: white;
+}
+
+.home-page .masthead .contact-button {
+  background: rgba(6, 20, 36, .18);
+  border-color: rgba(240, 247, 255, .62);
+}
+
+.home-page .masthead .contact-button:hover,
+.home-page .masthead .mobile-menu nav {
+  background: #101e31;
+}
+
+.home-page .masthead .mobile-menu nav a {
+  border-color: #33445a;
+}
+
+.home-page .masthead :focus-visible,
+#chat-app:not(.is-chatting) :is(a, button):focus-visible {
+  outline-color: #b6dcff;
+}
+
+.home-page .skip:focus {
+  z-index: 50;
+  color: #102944;
+  background: white;
+}
+
+#chat-app:not(.is-chatting) {
+  --night-photo: url('lujiazui-desktop.webp');
+  --night-focal-point: 50%;
+  --night-glow: radial-gradient(ellipse 53% 40% at 50% 52%,
+    rgba(3, 17, 41, .77) 0%, rgba(4, 21, 47, .65) 45%,
+    rgba(6, 24, 51, .18) 87%, transparent 100%);
+  --night-scrim: linear-gradient(180deg, rgba(5, 22, 51, .52),
+    rgba(7, 25, 53, .43) 27%, rgba(5, 23, 52, .40) 72%, rgba(4, 20, 46, .52));
+  isolation: isolate;
+  color: white;
+  background-color: #101f35;
+  background-image: var(--night-glow), var(--night-scrim), var(--night-photo);
+  background-size: cover;
+  background-position: center, center, var(--night-focal-point) 50%;
+  background-repeat: no-repeat;
+}
+
+:where(#chat-app:not(.is-chatting)) .chat-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 132px 26px 110px;
+}
+
+:where(#chat-intro) .agent-id {
+  color: white;
+  font: 600 16px/1.4 Inter, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 10px #07101f85;
+}
+
+:where(#chat-app:not(.is-chatting)) .chat-shell h1 {
+  color: white;
+  font-size: clamp(46px, 4.65vw, 70px);
+  font-weight: 630;
+  line-height: 1.22;
+  letter-spacing: -.055em;
+  margin: 14px auto 4px;
+  text-shadow: 0 2px 18px rgba(2, 8, 19, .32);
+}
+
+:where(#chat-app:not(.is-chatting)) #chat-form {
+  width: min(100%, 610px);
+  min-height: 76px;
+  margin: 25px auto 0;
+  padding: 11px 13px 11px 22px;
+  background: #f5f8fc;
+  border: 1px solid rgba(255, 255, 255, .98);
+  border-radius: 23px;
+  box-shadow: 0 11px 32px rgba(0, 10, 27, .34), 0 2px 6px rgba(1, 9, 20, .14);
+}
+
+:where(#chat-app:not(.is-chatting)) #chat-form:focus-within {
+  border-color: #a3c8fd;
+  box-shadow: 0 0 0 3px rgba(139, 192, 255, .4), 0 12px 30px rgba(0, 9, 24, .3);
+}
+
+#question { color: #102944; }
+#question::placeholder { color: #425977; }
+
+#ask, #ask:disabled {
+  width: 40px;
+  height: 40px;
+  color: white;
+  background: #122e53;
+}
+
+#ask:enabled:hover { background: #234d79; }
+
+#starters {
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.starter {
+  color: white;
+  background: rgba(7, 23, 44, .61);
+  border: 1px solid rgba(216, 230, 249, .35);
+  padding: 7px 12px;
+  font-weight: 450;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.starter:hover {
+  color: white;
+  background: rgba(20, 49, 82, .90);
+  border-color: rgba(235, 246, 255, .8);
+}
+
+.starter .ui-icon { color: white; }
+
+:where(#chat-app:not(.is-chatting)) #chat-status {
+  order: 4;
+  margin-top: 13px;
+  font-size: 12px;
+  color: white;
+  text-shadow: 0 1px 5px #081a2d, 0 0 8px #081a2d;
+}
+
+/* The header stays over the photograph initially. In a thread the solid band
+   occupies the header's full height before the first message, without JS. */
+#chat-app.is-chatting {
+  background: #f4f7fa;
+  color: #172d42;
+}
+
+#chat-app.is-chatting::before {
+  content: "";
+  display: block;
+  height: var(--night-header-height);
+  background: #101f35;
+}
+
+.is-chatting .thread-top,
+.is-chatting .msg-assistant {
+  border-color: #d1dce6;
+}
+
+.is-chatting .agent-id,
+.is-chatting .msg-author,
+.is-chatting #chat-status {
+  color: #4b6379;
+}
+
+.is-chatting .msg-user {
+  color: #142e45;
+  background: #e0eaf3;
+}
+
+.is-chatting .msg-section h3 { color: #153652; }
+
+.is-chatting :is(.followup-chip, .msg-links a, #reset-chat) {
+  color: #254966;
+  background: white;
+  border-color: #bdcdda;
+}
+
+.is-chatting :is(.followup-chip, .msg-links a, #reset-chat):hover {
+  background: #e4eef6;
+  border-color: #7998b1;
+}
+
+.is-chatting #chat-form { border-color: #c0ced9; }
+.is-chatting #chat-form:focus-within { border-color: #5d85a6; }
+
+@media (max-width: 900px) {
+  .home-page { --night-header-height: 68px; }
+}
+
+@media (max-width: 700px) {
+  .home-page { --night-header-height: 60px; }
+
+  #chat-app:not(.is-chatting) {
+    --night-focal-point: 84%;
+    --night-glow: radial-gradient(ellipse 93% 43% at 50% 51%,
+      rgba(3, 16, 39, .75), rgba(5, 23, 50, .48) 56%, transparent 98%);
+    --night-scrim: linear-gradient(180deg, rgba(5, 21, 48, .50),
+      rgba(7, 24, 53, .35) 26%, rgba(5, 22, 49, .41) 74%, rgba(5, 23, 49, .47));
+  }
+
+  :where(#chat-app:not(.is-chatting)) .chat-shell { padding: 93px 20px 73px; }
+  :where(#chat-intro) .agent-id { font-size: 14px; }
+
+  :where(#chat-app:not(.is-chatting)) .chat-shell h1 {
+    font-size: clamp(36px, 9.3vw, 46px);
+    line-height: 1.21;
+    letter-spacing: -.045em;
+    margin: 12px auto 2px;
+  }
+
+  .chat-shell h1 span { display: block; }
+
+  :where(#chat-app:not(.is-chatting)) #chat-form {
+    margin-top: 23px;
+    min-height: 65px;
+    padding: 9px 11px 9px 15px;
+    border-radius: 19px;
+  }
+
+  #ask, #ask:disabled { width: 36px; height: 36px; }
+  #starters { gap: 6px; margin-top: 12px; }
+  .starter { padding: 6px 10px; font-size: 12px; }
+  :where(#chat-app:not(.is-chatting)) #chat-status { font-size: 11px; margin-top: 10px; }
+
+  .home-page .language,
+  .home-page .mobile-menu summary,
+  #ask { position: relative; }
+
+  .home-page .language::before,
+  .home-page .mobile-menu summary::before,
+  #ask::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #chat-app:not(.is-chatting) { --night-photo: url('lujiazui-mobile.webp'); }
+}

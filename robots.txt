@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://icanyu-star.github.io/ask-focusmedia/sitemap.xml

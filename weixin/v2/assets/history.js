@@ -1,81 +1,103 @@
 (() => {
-  const root=document.querySelector("[data-history]");
-  if(!root) return;
-  const tabs=Array.from(root.querySelectorAll(".ht-tab"));
-  const events=Array.from(root.querySelectorAll(".ht-event"));
-  const decades=Array.from(root.querySelectorAll(".ht-decade"));
-  const rail=root.querySelector(".ht-rail");
-  const travel=root.querySelector(".ht-travel");
-  const previous=travel.querySelector('[data-step="-1"]');
-  const next=travel.querySelector('[data-step="1"]');
-  const alternate=document.querySelector("[data-language]");
-  const fineHover=window.matchMedia("(hover:hover) and (pointer:fine)");
-  if(!tabs.length || tabs.length!==events.length) return;
+  const root = document.querySelector("[data-history]");
+  if (!root) return;
+  const rail = root.querySelector(".ht-rail");
+  const tabs = [...rail.querySelectorAll(".ht-tab")];
+  const panels = tabs.map(tab => document.getElementById("year-" + tab.dataset.year));
+  if (!tabs.length || panels.some(panel => !panel)) return;
 
-  root.classList.add("is-interactive");
-  rail.setAttribute("role","tablist");
-  tabs.forEach((tab,i)=>{
-    tab.setAttribute("role","tab");
-    tab.setAttribute("aria-controls",events[i].id);
-    events[i].setAttribute("role","tabpanel");
-    events[i].setAttribute("aria-labelledby",tab.id);
-  });
-  travel.hidden=false;
-  let chosen=0;
-  let shown=-1;
-  function fromHash(){
-    const match=/^#year-(\d{4})$/.exec(location.hash);
-    return match ? events.indexOf(document.getElementById("year-"+match[1])?.closest(".ht-event")) : -1;
+  const travel = root.querySelector(".ht-travel");
+  const previous = travel.querySelector('[data-step="-1"]');
+  const next = travel.querySelector('[data-step="1"]');
+  const alternate = document.querySelector("[data-language]");
+  const hover = matchMedia("(hover: hover)");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let active = -1;
+  let scrollingUntil = 0;
+
+  function revealTab(index, animate) {
+    const rect = tabs[index].getBoundingClientRect();
+    const view = rail.getBoundingClientRect();
+    const delta = rect.left < view.left ? rect.left - view.left :
+      rect.right > view.right ? rect.right - view.right : 0;
+    if (Math.abs(delta) < 1) return;
+    const smooth = animate && !reduced.matches;
+    // A moving rail can pass beneath a stationary mouse after a keyboard jump.
+    scrollingUntil = performance.now() + (smooth ? 600 : 60);
+    rail.scrollTo({left: rail.scrollLeft + delta, behavior: smooth ? "smooth" : "instant"});
   }
-  function display(index){
-    if(shown===index) return;
-    shown=index;
-    const decade=tabs[index].dataset.decade;
-    tabs.forEach((tab,i)=>{
-      tab.hidden=tab.dataset.decade!==decade;
-      tab.tabIndex=i===index?0:-1;
-      tab.setAttribute("aria-selected",String(i===index));
-      events[i].hidden=i!==index;
-    });
-    decades.forEach(link=>{
-      if(link.dataset.decade===decade) link.setAttribute("aria-current","true");
-      else link.removeAttribute("aria-current");
-    });
-    previous.disabled=index===0;
-    next.disabled=index===tabs.length-1;
-  }
-  function commit(index,userAction,replace=false){
-    chosen=Math.max(0,Math.min(tabs.length-1,index));
-    display(chosen);
-    const fragment="#"+events[chosen].id;
-    if(alternate) alternate.hash=!userAction && fromHash()===chosen ? location.hash : fragment;
-    if(userAction && location.hash!==fragment){
-      history[replace?"replaceState":"pushState"](null,"",fragment);
+
+  function select(index, {move = false, route = false, animate = true} = {}) {
+    if (index < 0 || index >= tabs.length) return;
+    if (active !== index) {
+      if (active >= 0) {
+        tabs[active].tabIndex = -1;
+        tabs[active].setAttribute("aria-selected", "false");
+        panels[active].hidden = true;
+      }
+      active = index;
+      tabs[index].tabIndex = 0;
+      tabs[index].setAttribute("aria-selected", "true");
+      panels[index].hidden = false;
+      previous.disabled = index === 0;
+      next.disabled = index === tabs.length - 1;
+      if (alternate) alternate.hash = panels[index].id;
+    }
+    if (move) revealTab(index, animate);
+    if (route && location.hash !== "#" + panels[index].id) {
+      history.pushState(null, "", "#" + panels[index].id);
     }
   }
-  function restore(){commit(Math.max(0,fromHash()),false);}
-  tabs.forEach((tab,index)=>{
-    tab.addEventListener("pointerenter",()=>{if(fineHover.matches)display(index);});
-    tab.addEventListener("focus",()=>display(index));
-    tab.addEventListener("click",e=>{e.preventDefault();commit(index,true);});
-    tab.addEventListener("keydown",e=>{
-      let target=index;
-      if(e.key==="ArrowRight" || e.key==="ArrowDown") target++;
-      else if(e.key==="ArrowLeft" || e.key==="ArrowUp") target--;
-      else if(e.key==="Home") target=0;
-      else if(e.key==="End") target=tabs.length-1;
-      else if(e.key===" "){e.preventDefault();commit(index,true);return;}
-      else return;
-      e.preventDefault();commit(target,true,true);tabs[chosen].focus({preventScroll:true});
+
+  function restore() {
+    const requested = tabs.findIndex(tab => tab.hash === location.hash);
+    select(requested < 0 ? tabs.length - 1 : requested, {move: true, animate: false});
+  }
+
+  root.classList.add("is-interactive");
+  rail.setAttribute("role", "tablist");
+  tabs.forEach((tab, index) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[index].id);
+    tab.setAttribute("aria-selected", "false");
+    tab.tabIndex = -1;
+    panels[index].setAttribute("role", "tabpanel");
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    panels[index].hidden = true;
+    tab.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "touch" && hover.matches && performance.now() >= scrollingUntil) select(index);
+    });
+    tab.addEventListener("focus", () => select(index, {move: true}));
+    tab.addEventListener("click", event => {
+      event.preventDefault();
+      select(index, {move: true, route: true});
+    });
+    tab.addEventListener("keydown", event => {
+      let target;
+      switch (event.key) {
+        case "ArrowLeft": target = Math.max(0, index - 1); break;
+        case "ArrowRight": target = Math.min(tabs.length - 1, index + 1); break;
+        case "Home": target = 0; break;
+        case "End": target = tabs.length - 1; break;
+        case " ": target = index; break;
+        default: return;
+      }
+      event.preventDefault();
+      select(target, {move: true, route: true});
+      tabs[target].focus({preventScroll: true});
     });
   });
-  rail.addEventListener("pointerleave",()=>{if(fineHover.matches) display(chosen);});
-  decades.forEach(link=>link.addEventListener("click",e=>{
-    e.preventDefault();commit(tabs.findIndex(tab=>tab.dataset.decade===link.dataset.decade),true);
+  travel.hidden = false;
+  travel.addEventListener("click", event => {
+    const button = event.target.closest("[data-step]");
+    if (button) select(active + Number(button.dataset.step), {move: true, route: true});
+  });
+  root.querySelectorAll("[data-jump]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    select(tabs.findIndex(tab => tab.dataset.year === link.dataset.jump), {move: true, route: true});
   }));
-  previous.addEventListener("click",()=>commit(shown-1,true));
-  next.addEventListener("click",()=>commit(shown+1,true));
-  window.addEventListener("hashchange",restore);
-  window.addEventListener("popstate",restore);
+  window.addEventListener("hashchange", restore);
+  window.addEventListener("popstate", restore);
+  window.addEventListener("resize", () => revealTab(active, false));
   restore();
 })();

@@ -41,3 +41,62 @@
   .net-active .np-btn{margin-top:9px;min-height:32px;font-size:.72rem;padding:6px 8px}
   .net-display{top:43%}
 }
+
+/* Keep the entire rotating globe and its selected market inside the viewing area. */
+.net-display {
+  position:relative; inset:auto; min-height:0; height:auto; align-self:center;
+  display:grid; justify-items:center; align-content:center; width:100%;
+  padding:52px 0 16px; pointer-events:auto;
+}
+.net-sphere {
+  position:relative; inset:auto; transform:none; width:min(100%,520px);
+  aspect-ratio:1; border-radius:50%; pointer-events:auto;
+  background:radial-gradient(circle at 50% 50%,transparent 58%,#5285ad0c 65%,transparent 75%);
+}
+.net-sphere > img, #net-surface, .net-markers {position:absolute; inset:0; width:100%; height:100%}
+#net-surface {display:block; border-radius:50%; outline-offset:0; touch-action:pan-y; cursor:grab}
+#net-surface:active {cursor:grabbing}
+#net-surface:focus-visible {outline:2px solid #a9dfff}
+.net-sphere.software-globe::after {
+  content:""; position:absolute; pointer-events:none; inset:2.4%; border-radius:50%;
+  background:radial-gradient(ellipse at 32% 28%,transparent 35%,#00122764 90%);
+  box-shadow:inset 0 0 10px 1px #91d2f66e;
+}
+.net-markers {pointer-events:none; z-index:1}
+.net-dot {width:22px;height:22px;border-radius:50%}
+.net-dot span {
+  border:1px solid #d4e8fc65; border-radius:3px; color:#fff;
+  background:#071b30e8; left:calc(100% + 3px); right:auto;
+}
+.net-dot:hover span {display:block}
+.net-dot[hidden], .net-markers[hidden], .net-sphere > [hidden], .net-map-tools[hidden] {display:none}
+.net-map-tools {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:12px; margin:1px 0 0; min-height:32px; color:#aec4d7; font-size:.76rem;
+}
+.net-map-tools button {
+  display:inline-flex; align-items:center; gap:8px; padding:4px 10px; min-height:30px;
+  color:#e1effa; border:1px solid #93bbd34d; background:#0a2134; border-radius:20px; cursor:pointer;
+}
+.net-map-tools button::before {content:""; width:0; height:0; border-block:4px solid transparent; border-left:6px solid currentColor}
+.net-map-tools button[data-spinning=true]::before {width:6px; height:8px; border:0; border-inline:2px solid currentColor; box-sizing:border-box}
+.net-map-tools button:hover,.net-map-tools button:focus-visible {border-color:#c1e6ff}
+.net-display:has(.net-list-screen:not([hidden])) {align-self:stretch; min-height:365px}
+.net-list-screen {inset:62px 0 20px}
+@media(max-width:640px) {
+  .net-explorer {display:flex; flex-direction:column; align-items:stretch}
+  .net-title {display:contents}
+  .net-title>.np-kicker {order:1; margin-top:29px; margin-bottom:8px; padding-right:120px}
+  .net-title h1 {order:2; margin-block:0}
+  .net-deck {order:3}
+  .net-tabs {order:4; margin-bottom:4px}
+  .net-display {order:5; align-self:center; padding:0 0 12px}
+  .net-sphere {width:min(85vw,330px); margin:0 auto}
+  .net-map-tools {font-size:.72rem; gap:10px}
+  .net-active {order:6; width:100%; max-width:none; min-height:105px; padding:15px 17px; margin:0 0 13px}
+  .net-active-image {object-position:65% 48%}
+  .net-active::before {background:linear-gradient(90deg,#07172bed,#0b2135ad 42%,#11273d32 86%)}
+  .net-rail {margin-top:0}
+  .net-display:has(.net-list-screen:not([hidden])) {min-height:252px}
+  .net-list-screen {position:relative; width:100%; inset:auto; max-height:285px; margin:10px 0}
+}

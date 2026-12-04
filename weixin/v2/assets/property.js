@@ -58,40 +58,61 @@
     return sync;
   }
   const galleries=all('[data-pp-gallery]').map(section=>({section,sync:setupGallery(section)}));
-  const market=q('#prop-market');
+  const market=q('#prop-market'),city=q('#prop-city'),form=q('#property-form'),draft=q('#prop-draft'),output=q('#prop-output');
   const contacts=JSON.parse(document.querySelector('#pp-contacts').textContent);
   const leads={
-    mainland:t('让写字楼、住宅与商业空间里的每一次相遇，都成为品牌与人的连接。','Connect residents, office workers and visitors with brands in the buildings they use every day.'),
+    mainland:t('在写字楼和住宅里，电梯屏既能传递品牌信息，也能让身边的事被看见。','Elevator screens bring brand messages and information about everyday life into offices and residential buildings.'),
     overseas:t('从商务区写字楼到社区公寓，和当地团队洽谈电梯智能屏合作。','Work with the local team on elevator smart screens in office buildings and residential apartments.')
   };
   function recipient(){
-    const selected=contacts[market.value],local=selected.contacts.filter(contact=>Boolean(contact.email));
-    const group=contacts.cn.contacts[0];
-    const match=local[0];
-    return {entry:match||local[0]||group,local:Boolean(local.length),market:selected.name};
+    const selected=contacts[market.value];
+    const local=selected.contacts.filter(c=>c.website||c.email||c.phones?.length);
+    const match=local.find(c=>c.key==='osaka'&&/大阪|osaka|おおさか/i.test(city?.value||''));
+    return {entry:match||local[0]||contacts.cn.contacts[0],local,market:selected.name};
   }
   function showRecipient(){
     const {entry,local,market:name}=recipient(), phone=entry.phones?.[0]||'';
     const place=entry.city?name+' · '+entry.city:name;
-    q('[data-pp-recipient]').textContent=local?t(place+'业务团队',place+' business team'):t('集团业务团队 · '+name,'Group business team · '+name);
-    const mail=q('[data-pp-email]'), tel=q('[data-pp-phone]');
-    mail.textContent=entry.email;mail.href='mailto:'+entry.email;
-    tel.hidden=!phone;tel.textContent=phone;tel.href='tel:'+phone.replace(/[^+0-9]/g,'');
+    q('[data-pp-recipient]').textContent=local.length?t(place+'业务团队',place+' business team'):t('集团业务团队 · '+name,'Group business team · '+name);
+    const sites=q('[data-pp-sites]');
+    sites.replaceChildren();
+    for(const contact of local){
+      if(!contact.website)continue;
+      const link=document.createElement('a');
+      const label=contact.city?name+' · '+contact.city:name;
+      link.textContent=t(label+'官网',label+' website')+' ↗';
+      link.href=contact.website;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      sites.append(link);
+    }
+    sites.hidden=!sites.childElementCount;
+    const mail=q('[data-pp-email]'),tel=q('[data-pp-phone]');
+    mail.hidden=!entry.email;
+    mail.textContent=entry.email||'';
+    if(entry.email)mail.href='mailto:'+entry.email;else mail.removeAttribute('href');
+    tel.hidden=!phone;
+    tel.textContent=phone;
+    if(phone)tel.href='tel:'+phone.replace(/[^+0-9]/g,'');else tel.removeAttribute('href');
   }
   function setRegion(region,write=false){
     const outside=region==='overseas',key=outside?'overseas':'mainland';
     if(!outside)market.value='cn';else if(market.value==='cn')market.value='hk';
     all('[data-pp-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ppRegion===key)));
     galleries.forEach(({section,sync})=>{section.hidden=section.dataset.ppGallery!==key;sync();});
+    all('[data-pp-devices]').forEach(section=>section.hidden=section.dataset.ppDevices!==key);
+    all('[data-pp-story]').forEach(section=>section.hidden=section.dataset.ppStory!==market.value);
     q('.pp-hero-image').src='/ask-focusmedia/weixin/v2/assets/'+(outside?'property-home-tokyo.webp':'brand-architecture.webp');
     q('[data-pp-lead]').textContent=leads[key];
     if(write){const url=new URL(location.href);url.searchParams.set('region',key);url.searchParams.set('market',market.value);
       if(url.href!==location.href)history.pushState({},'',url);}
     const lang=document.querySelector('[data-language]');if(lang){const u=new URL(lang.href);u.search=location.search;u.hash=location.hash;lang.href=u;}
+    if(draft)draft.hidden=true;
     showRecipient();
   }
   all('[data-pp-region]').forEach(b=>b.onclick=()=>setRegion(b.dataset.ppRegion,true));
   market.onchange=()=>setRegion(market.value==='cn'?'mainland':'overseas',true);
+  if(city)city.oninput=()=>{city.setCustomValidity('');showRecipient();};
   function restore(){const query=new URLSearchParams(location.search),id=query.get('market');
     const hasMarket=Object.hasOwn(contacts,id);market.value=hasMarket?id:'cn';
     setRegion(hasMarket?(id==='cn'?'mainland':'overseas'):query.get('region'));}

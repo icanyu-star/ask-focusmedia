@@ -1,0 +1,18 @@
+.wm-world {padding:clamp(46px,6vw,96px) 0;color:#f0f6fc;background:linear-gradient(160deg,#102c45,#0a2036 67%);scroll-margin-top:65px}
+.wm-head {display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(20px,3vw,38px)}
+.wm-head p {margin:0 0 8px;color:#a8cbdf;font-weight:600;font-size:clamp(12px,1vw,15px)}
+.wm-head h2 {margin:0;color:#f1f7fb;letter-spacing:-.038em;font-size:clamp(31px,4.8vw,76px);line-height:1.08;text-wrap:balance}
+.wm-head>a {flex:none;font-size:clamp(14px,1.15vw,18px);color:#daedf8}.wm-head>a:hover,.wm-index summary:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.wm-leads,.wm-more,.wm-rest {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.1vw,18px)}
+.wm-tile {min-width:0;position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:1.15;color:white!important;overflow:hidden;background:#132f48;border:1px solid #7d9cb14a}
+.wm-tile img {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.wm-tile::before {position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(0deg,rgba(2,17,34,.95),rgba(2,17,34,.26) 53%,transparent 80%)}
+.wm-tile span {display:grid;gap:5px;position:relative;padding:clamp(10px,1.22vw,20px);line-height:1.18}
+.wm-tile strong {color:white;font-size:clamp(18px,1.7vw,28px);font-weight:620;letter-spacing:-.035em}
+.wm-tile small {font-size:clamp(12px,1.02vw,16px);color:#e1eef6}
+.wm-more,.wm-rest {margin-top:clamp(8px,1.1vw,18px)}
+.wm-more .wm-tile,.wm-rest .wm-tile {aspect-ratio:2.35}.wm-more strong,.wm-rest strong {font-size:clamp(16px,1.3vw,21px)}
+.wm-index {margin-top:20px;border-top:1px solid #637d926b;padding-top:12px}.wm-index summary {width:fit-content;padding:5px 0;cursor:pointer;font-size:15px;color:#cde5f4}
+.wm-world a:focus-visible,.wm-index summary:focus-visible {outline:3px solid #a8e1fd;outline-offset:2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.wm-tile img{transition:transform .35s ease}.wm-tile:hover img{transform:scale(1.035)}}
+@media(max-width:760px){.wm-head{display:grid;gap:13px}.wm-leads,.wm-more,.wm-rest{grid-template-columns:repeat(2,minmax(0,1fr))}.wm-tile{aspect-ratio:1.45}.wm-more .wm-tile,.wm-rest .wm-tile{aspect-ratio:2.3}.wm-index{margin-top:14px}}

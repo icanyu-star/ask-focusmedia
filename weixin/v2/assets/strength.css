@@ -202,3 +202,44 @@ html[lang=en] .fs-intro h1 {font-size:clamp(28px,2.8vw,55px);line-height:1.16}
   html[lang=en] .fs-heading a {font-size:11px}
   .fs-scene {grid-template-rows:auto clamp(138px,min(48vw,27svh),163px) auto}
 }
+
+.fs-heading {align-items:center}
+.fs-heading .fs-equity {display:grid;grid-template-columns:auto auto;gap:0 12px;align-items:baseline;border-left:2px solid #71b7d8;padding-left:14px;color:#d6e6f1;font-size:12px;white-space:nowrap}
+.fs-equity strong {font-size:14px;font-weight:550}
+.fs-equity b {color:#f4f9fd;font-size:20px;font-variant-numeric:tabular-nums}
+.fs-equity small {grid-column:1/-1;color:#afc5d6;font-size:11px}
+.fs-global .fs-scene {height:clamp(490px,63vh,760px);background:#0b2138}
+.fs-global .fs-scene picture {width:77%;aspect-ratio:auto}
+.fs-global .fs-scene .fs-skyline {object-position:65% 52%}
+.fs-global .fs-scene picture::after {background:linear-gradient(90deg,#0b2138,rgba(11,33,56,.55) 21%,transparent 62%),linear-gradient(0deg,#0a2137,transparent 23%)}
+.fs-global .fs-intro {gap:clamp(18px,3vh,45px)}
+.fs-global-title p {margin:0 0 15px;color:#b2daed;font-weight:550;letter-spacing:.04em}
+html[lang=en] .fs-global h1 {font-size:clamp(42px,5.1vw,88px);letter-spacing:-.055em;max-width:none}
+.fs-global-band {padding-block:clamp(21px,3vw,45px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.fs-global-band strong {font-size:clamp(20px,2.25vw,38px);line-height:1.1;letter-spacing:-.035em;color:#f2f8ff}
+.fs-global-band p {font-size:15px;max-width:64ch;margin:9px 0 0;color:#bdcfdf}
+.fs-global-band a {font-size:15px;color:#cbebff;white-space:nowrap}
+@media(max-width:690px){
+ .fs-heading {align-items:flex-start;gap:10px;flex-direction:column}
+ .fs-heading .fs-equity {display:flex;flex-wrap:wrap;gap:2px 9px;padding-left:8px;font-size:10px}
+ .fs-equity strong,.fs-equity small {font-size:10px}
+ .fs-equity b {font-size:14px}
+ .fs-global .fs-scene {height:auto}
+ .fs-global .fs-global-title {grid-area:headline;margin:6px var(--gutter) 12px}
+ .fs-global-title p {margin:0 0 6px;font-size:13px}
+ html[lang=en] .fs-global h1 {font-size:clamp(31px,7.5vw,49px);margin:0}
+ .fs-global .fs-scene picture {width:100%}
+ .fs-global .fs-scene .fs-skyline {inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 47%}
+ .fs-global .fs-scene picture::after {background:linear-gradient(180deg,#0b2138,transparent 16%,transparent 85%,#0a2137)}
+ .fs-global-band {align-items:flex-start;flex-direction:column;gap:14px}
+}
+.fs-global-band strong a {font:inherit;color:inherit;white-space:normal}
+.fs-global-band strong a:hover {text-decoration:underline;text-underline-offset:.14em}
+@media(prefers-reduced-motion:no-preference){
+ .fs-global-title h1 span {animation:global-title-in .78s cubic-bezier(.18,.7,.2,1) both}
+ .fs-global-title h1 span+span {animation-delay:130ms}
+ @keyframes global-title-in {from{transform:translateY(.18em);opacity:.35}to{transform:none;opacity:1}}
+}
+@media(max-width:690px){
+ html[lang=zh-CN] .fs-intro h1 {font-size:clamp(31px,8vw,46px);letter-spacing:-.04em}
+}

@@ -360,7 +360,7 @@
     search.oninput=filter;regionSelect.onchange=filter;
     function init(){const params=new URLSearchParams(location.search);
       let id=params.get('market')||location.hash.replace(/^#market-/,'');
-      if(!byId.has(id))id='cn';
+      if(!byId.has(id))id=markets[0].id;
       choose(id,params.get('city')||'');setView(params.get('view')||view);updateUrl({});}
     window.addEventListener('popstate',init);init();
     if(location.hash==='#market-details')requestAnimationFrame(()=>$('#market-details').scrollIntoView());

@@ -56,3 +56,18 @@
   }, {threshold: 0.6});
   figures.forEach(el => observer.observe(el));
 })();
+
+(() => {
+  const films = Array.from(document.querySelectorAll('.fm-network-film'));
+  for (const film of films) {
+    const video = film.querySelector('video');
+    film.addEventListener('toggle', () => {
+      if (!film.open) video.pause();
+    });
+    video.addEventListener('play', () => {
+      for (const other of films) {
+        if (other !== film) other.querySelector('video').pause();
+      }
+    });
+  }
+})();

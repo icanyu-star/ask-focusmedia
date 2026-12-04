@@ -4,7 +4,7 @@
   isolation:isolate;
   height:clamp(345px,min(39vw,53svh),565px);
   overflow:hidden;
-  background:linear-gradient(158deg,#102541 0%,#132e4b 48%,#0a2137 96%);
+  background:linear-gradient(0deg,#0a2137,transparent 20%),linear-gradient(158deg,#102541 0%,#132e4b 48%,#0a2137 96%);
 }
 .fs-scene picture {
   position:absolute;
@@ -13,6 +13,8 @@
   height:calc(100% - var(--header));
   aspect-ratio:3 / 1;
   overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);
+  mask-image:linear-gradient(90deg,transparent,#000 26%);
 }
 .fs-scene .fs-skyline {
   z-index:0;
@@ -31,11 +33,11 @@
   background:linear-gradient(90deg,#132c48 0%,#132c48d9 10%,transparent 46%),
              linear-gradient(0deg,#0a2137 0%,transparent 13%);
 }
-.fs-intro {position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,3vh,32px);padding-top:var(--header);padding-bottom:8px;pointer-events:none}
+.fs-intro {position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(18px,3vh,32px);padding-top:var(--header);padding-bottom:8px}
 .fs-intro h1 {font-family:inherit;font-size:clamp(29px,3.8vw,68px);line-height:1.22;font-weight:650;letter-spacing:-.04em;margin:0;max-width:55%;text-wrap:balance}
 .fs-intro h1 span{display:block}
 html[lang=en] .fs-intro h1 {font-size:clamp(28px,2.8vw,55px);line-height:1.16}
-.fs-hero .fs-ask {width:min(42vw,570px);align-self:flex-start;pointer-events:auto}
+.fs-hero .fs-ask {width:min(42vw,570px);align-self:flex-start}
 .fs-ask .v-askbox {min-height:49px;padding:6px 8px 6px 17px;border-radius:9px;border-color:#d3e7ff85;background:linear-gradient(115deg,#d4edfb30,#112e4a73);box-shadow:none}
 .fs-ask .v-askbox input {font-size:16px}
 .fs-ask .v-askbox button {width:35px;height:35px}
@@ -70,26 +72,26 @@ html[lang=en] .fs-intro h1 {font-size:clamp(28px,2.8vw,55px);line-height:1.16}
 .fs-statement,.fs-cinemas {margin:10px 0 0;font-size:clamp(14px,1.12vw,18px);color:#d5e5f0}
 .fs-cinemas {display:flex;flex-wrap:wrap;gap:6px 25px}
 .fs-cinemas b {color:#f8fcff}
-@media(min-width:621px) {
+@media(min-width:691px) {
   .fs-detail:has([role=tabpanel]) {min-height:84px}
 }
-@media(max-width:900px) and (min-width:621px){
+@media(max-width:900px) and (min-width:691px){
   .fs-hero .fs-ask {width:48%}
   .fs-intro h1 {max-width:57%}
   .fs-figure {font-size:clamp(45px,7vw,65px)}
   .fs-tabs {column-gap:22px}
 }
-@media(max-width:620px) {
+@media(max-width:690px) {
   .fs-scene {
     display:grid;
     grid-template-areas:"headline" "skyline" "question";
     grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto clamp(140px,min(51vw,30svh),240px) auto;
+    grid-template-rows:auto clamp(140px,51vw,240px) auto;
     height:auto;
     padding-top:calc(var(--header) + 12px);
     background:linear-gradient(180deg,#102541,#152f4e 50%,#0a2137 85%);
   }
-  .fs-scene picture {grid-area:skyline;position:relative;inset:auto;width:100%;height:100%;aspect-ratio:auto}
+  .fs-scene picture {grid-area:skyline;position:relative;inset:auto;width:100%;height:100%;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
   .fs-scene .fs-skyline {
     inset:auto 0 auto auto;
     top:-16%;
@@ -129,11 +131,11 @@ html[lang=en] .fs-intro h1 {font-size:clamp(28px,2.8vw,55px);line-height:1.16}
 
 .fs-foot {display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:15px;font-size:11px;color:#b4cddd}
 .fs-foot a {white-space:nowrap;color:#dfedf7}
-@media(max-width:620px){.fs-foot{font-size:10px;margin-top:12px;flex-wrap:wrap;gap:5px 12px}}
+@media(max-width:690px){.fs-foot{font-size:10px;margin-top:12px;flex-wrap:wrap;gap:5px 12px}}
 
 .fs-tab::after {content:"";position:absolute;right:4px;bottom:20px;width:7px;height:7px;border:solid #a4c2d7;border-width:0 1px 1px 0;transform:rotate(45deg)}
 .fs-tab[aria-selected=true]::after {border-color:#c6ebff;transform:rotate(225deg);bottom:16px}
-@media(max-width:620px){.fs-tab::after{right:2px;bottom:14px;width:5px;height:5px}.fs-tab[aria-selected=true]::after{bottom:11px}}
+@media(max-width:690px){.fs-tab::after{right:2px;bottom:14px;width:5px;height:5px}.fs-tab[aria-selected=true]::after{bottom:11px}}
 @media(max-width:360px){.fs-tab::after{display:none}}
 
 .fs-reading {
@@ -144,7 +146,7 @@ html[lang=en] .fs-intro h1 {font-size:clamp(28px,2.8vw,55px);line-height:1.16}
   clip-path:inset(50%);
   white-space:nowrap;
 }
-.fs-digit {display:inline-block;overflow:hidden;vertical-align:bottom}
+.fs-digit {display:inline-block;overflow:hidden;vertical-align:bottom;letter-spacing:normal;margin-right:-.055em}
 .fs-digit>span {display:block}
 .fs-tab:nth-child(1) {--figure-order:0}
 .fs-tab:nth-child(2) {--figure-order:1}

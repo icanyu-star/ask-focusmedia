@@ -182,3 +182,35 @@ html[lang=en] .v-headline h1 {font-size:clamp(31px,3.05vw,57px);line-height:1.16
 .review-toolbar a {font-size:13px;padding:10px 14px}
 .review-toolbar a+a {border-left:1px solid #7a91a5}
 @media(max-width:620px){.vr-pair{grid-template-columns:1fr;gap:12px}.vr-page dl{gap:8px;font-size:14px}.vr-mark,.vr-reference,.review-on-image{font-size:12px}.v-page-visual-review .v-mini{display:none}}
+
+.home-technology {background:#102b46;color:#f2f7fa;padding:clamp(44px,5.2vw,84px) 0}
+.home-technology header,.home-case-link .wrap {display:flex;align-items:center;justify-content:space-between;gap:26px}
+.home-technology .tech-label {font-size:14px;color:#a4c7de;letter-spacing:.08em;margin:0 0 9px}
+.home-technology h2 {font-size:clamp(28px,3.2vw,52px);letter-spacing:-.055em;line-height:1.22;margin:0}
+.home-technology header>a,.home-case-link .wrap>a:last-child {font-weight:550;white-space:nowrap}
+.home-technology ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:34px 0 27px}
+.home-technology li {position:relative;border-top:1px solid #65849d;padding:21px clamp(16px,3.4vw,62px) 0 0}
+.home-technology li::before {position:absolute;content:"";width:7px;height:7px;border:2px solid #b8e8fb;background:#22455f;border-radius:50%;top:-4px;left:0}
+.home-technology li>span {font-size:13px;color:#a7cee6;letter-spacing:.04em}
+.home-technology li h3 {font-size:clamp(18px,1.75vw,28px);line-height:1.35;margin:8px 0}
+.home-technology li p {color:#c2d4e2;margin:0;max-width:38ch}
+.tech-proof {display:flex;align-items:baseline;gap:10px 20px;flex-wrap:wrap;border-top:1px solid #54718b;padding-top:18px}
+.tech-proof p {margin:0 auto 0 0;color:#c8d8e5;font-size:14px}.tech-proof strong {color:#eef7ff;margin-right:10px}
+.tech-proof a {font-size:12px;color:#c1d9e8;text-decoration:underline;text-underline-offset:4px}
+.home-case-link {padding:clamp(24px,3vw,44px) 0;border-block:1px solid #526b83;background:#0c253d}
+.home-case-link h2 {font-size:clamp(23px,2.2vw,35px);margin:0}
+.home-case-pick {margin-right:auto;display:flex;align-items:center;gap:17px;min-width:0}
+.home-case-pick img {width:clamp(80px,9vw,152px);height:auto;aspect-ratio:16/9;object-fit:cover}
+.home-case-pick span {display:grid;gap:3px}.home-case-pick small {color:#bed0df}.home-case-pick strong {font-size:clamp(16px,1.4vw,22px)}
+@media(max-width:690px){
+.home-technology header {display:grid;gap:12px}
+.home-technology ol {grid-template-columns:1fr;margin:22px 0 18px}
+.home-technology li {border:0;border-left:1px solid #64839b;padding:0 0 19px 20px}
+.home-technology li:last-child {padding-bottom:0}
+.home-technology li::before {left:-4px;top:7px}.home-technology li h3 {margin:2px 0 5px}
+.tech-proof p {flex-basis:100%}.home-case-link .wrap {display:grid;grid-template-columns:1fr auto;gap:15px}
+.home-case-link .wrap>a:last-child {grid-column:2;grid-row:1;font-size:13px}
+.home-case-pick {grid-column:1/-1;margin:0}
+}
+.v-photo-credit {font-size:12px;color:#bfd0df;max-width:45em}
+.v-photo-credit summary {cursor:pointer}.v-photo-credit p {margin:7px 0 0}.v-photo-credit p a {text-decoration:underline;text-underline-offset:3px}

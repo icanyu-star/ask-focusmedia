@@ -1,0 +1,84 @@
+.ht {
+  --ht-ink: #ecf5fa;
+  --ht-dim: #adc3d4;
+  --ht-line: #365266;
+  --ht-signal: #ff7b80;
+  background: #081d30;
+  color: var(--ht-ink);
+}
+.ht h1, .ht h2, .ht p, .ht blockquote { margin: 0; }
+.ht :is(a, button, summary):focus-visible { outline: 2px solid #ffaaaa; outline-offset: 3px; }
+.ht-hero {
+  border-bottom: 1px solid #31485d;
+  background: linear-gradient(90deg, #10283f 8%, #11273ed9 55%, #102238a8),
+    url('/ask-focusmedia/weixin/check-1205/v2/assets/brand-city.webp') center 58% / cover;
+}
+.ht-hero-in { min-height: clamp(144px, 14vw, 205px); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 25px; }
+.ht-crumb { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; color: #c9d8e3; font-size: .82rem; }
+.ht-crumb a:hover, .ht-proof a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ht-hero h1 { color: white; font-size: clamp(2.4rem, 4.2vw, 4.2rem); letter-spacing: -.055em; line-height: 1.1; }
+.ht-mark { width: clamp(80px, 9vw, 130px); height: auto; align-self: flex-start; filter: brightness(0) invert(1); }
+.ht-body { padding-block: clamp(23px, 3vw, 44px) clamp(48px, 6vw, 90px); }
+.ht-controls, .ht-range, .ht-travel { display: flex; align-items: center; }
+.ht-controls { justify-content: space-between; min-height: 44px; }
+.ht-range { gap: 10px; font: 500 .87rem/1.3 "Inter", Arial, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .035em; }
+.ht-range a { display: grid; min-height: 42px; align-content: center; }
+.ht-range a:hover { color: white; text-decoration: underline; text-underline-offset: 3px; }
+.ht-range span { width: 35px; height: 1px; background: #89a6ba; }
+.ht-travel { gap: 6px; }
+.ht-travel button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid #648297; color: #f2f8fa; background: transparent; font-size: 1.23rem; line-height: 1; transition: background .18s, border-color .18s; }
+.ht-travel button:disabled { opacity: .3; cursor: default; }
+.ht-travel button:where(:hover,:focus-visible):not(:disabled) { background: #274054; border-color: #dcecf7; }
+.ht-rail { display: flex; overflow-x: auto; overscroll-behavior-x: contain; margin-block: 10px 25px; scrollbar-color: #638096 #0d2439; scrollbar-width: thin; }
+.ht-tab { position: relative; display: flex; align-items: center; justify-content: center; flex: 0 0 25%; min-width: 0; min-height: clamp(75px, 6.5vw, 94px); padding: 0 3px 22px; color: var(--ht-dim) !important; font-variant-numeric: tabular-nums; }
+.ht-tab span { font: 500 clamp(1.08rem, 2.2vw, 2.15rem)/1.25 "Inter", Arial, sans-serif; transition: transform .2s, color .2s; transform-origin: center 70%; }
+.ht-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 15px; height: 1px; background: #466276; }
+.ht-tab i { z-index: 1; position: absolute; width: 7px; height: 7px; left: calc(50% - 3.5px); bottom: 12px; background: #7d98ab; border-radius: 50%; transition: box-shadow .18s, transform .18s, background .18s; }
+.ht .ht-tab:focus-visible { outline-offset: -3px; border-radius: 5px; }
+.ht-tab[aria-selected=true] span { color: #fff; transform: scale(1.18); font-weight: 670; }
+.ht-tab[aria-selected=true] i { background: var(--ht-signal); transform: scale(1.35); box-shadow: 0 0 0 4px #ff7b8025; }
+.ht-event {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  align-items: start;
+  gap: clamp(22px, 4.5vw, 75px);
+  scroll-margin-top: calc(var(--header, 76px) + 18px);
+  min-height: clamp(220px, 22vw, 305px);
+  margin-bottom: 18px;
+  padding: clamp(26px, 4.6vw, 69px);
+  border: 1px solid #37546a;
+  background: radial-gradient(ellipse at 0% 100%, #24476180, transparent 70%), linear-gradient(115deg, #13334b, #102a40 58%, #0b2238);
+}
+.ht-event::before { content: ""; position: absolute; inset: 0 auto auto 0; width: clamp(42px, 7vw, 95px); height: 3px; background: var(--ht-signal); }
+.ht-date { display: block; font: 460 clamp(3.8rem, 9.8vw, 10rem)/.84 "Inter", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.07em; color: #d9e9f5; font-variant-numeric: tabular-nums; }
+.ht-copy h2 { margin: 0 0 14px; max-width: 23ch; color: white; font-weight: 640; font-size: clamp(1.5rem, 2.65vw, 2.9rem); letter-spacing: -.045em; line-height: 1.15; text-wrap: balance; }
+.ht-copy > p { max-width: 43em; color: #dfebf2; font-size: clamp(1rem, 1.16vw, 1.12rem); line-height: 1.75; }
+.ht-copy .ht-aside { margin-top: 9px; color: #b7cbd9; font-size: .95rem; }
+.ht-proof { margin-top: 21px; }
+.ht-proof summary { width: max-content; max-width: 100%; padding-block: 6px; color: #bed3e2; font-size: .82rem; cursor: pointer; }
+.ht-proof-row { margin-top: 12px; }
+.ht-proof-row a { color: #ffb9bb; font-size: .84rem; }
+.ht-proof-row blockquote { color: #cadbe5; line-height: 1.65; white-space: pre-line; font-size: .92rem; }
+.ht.is-interactive .ht-event { margin: 0; }
+.ht.is-interactive .ht-event:not([hidden]) .ht-copy, .ht.is-interactive .ht-event:not([hidden]) .ht-date { animation: ht-enter .24s ease-out both; }
+@keyframes ht-enter { from { opacity: .45; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) {
+  .ht-hero-in { min-height: 140px; }
+  .ht-event { grid-template-columns: 1fr; gap: 20px; }
+  .ht-date { font-size: clamp(3.5rem, 14vw, 5.3rem); }
+  .ht-tab { flex-basis: 25%; min-height: 67px; }
+  .ht-rail { margin-block: 7px 16px; }
+  .ht-body { padding-top: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ht *, .ht *::before { animation: none !important; transition: none !important; }
+}
+@media print {
+  .ht-controls, .ht-rail, .ht-mark { display: none !important; }
+  .ht .ht-event[hidden] { display: grid !important; }
+  .ht-hero, .ht, .ht .ht-event { background: white; color: #13283d; }
+  .ht .ht-date, .ht .ht-copy p, .ht .ht-copy h2, .ht .ht-hero h1 { color: #13283d; }
+  .ht-event { break-inside: avoid; min-height: 0; }
+}

@@ -1,0 +1,88 @@
+.pr-root {
+  --pr-ink: #f3f6fb;
+  --pr-muted: #bfccdb;
+  --pr-line: #ffffff29;
+  background: #0a1c30;
+  color: var(--pr-ink);
+}
+.pr-root *, .pr-root *::before, .pr-root *::after {box-sizing:border-box}
+.pr-root .wrap {width:min(100% - 2 * var(--gutter, 5vw), 1450px);max-width:none;margin-inline:auto}
+.pr-root h1,.pr-root h2,.pr-root h3,.pr-root p,.pr-root figure {margin:0}
+.pr-root a {color:inherit;text-decoration:none}
+.pr-root a:focus-visible {outline:3px solid #f07981;outline-offset:4px}
+.pr-root .pr-hero {background:radial-gradient(ellipse at right top,#263e59 0%,transparent 55%),#10263c}
+.pr-hero-grid {display:grid;grid-template-columns:minmax(280px,.76fr) minmax(0,1.4fr);align-items:center;gap:clamp(26px,3.7vw,66px);padding-block:clamp(32px,4.3vw,75px)}
+.pr-hero-copy {padding-block:6px 14px;min-width:0}
+.pr-root .pr-crumb {display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-weight:500;font-size:.8rem;line-height:1.5;color:#c5d2df;margin:0 0 clamp(23px,3vw,54px)}
+.pr-crumb a:hover {text-decoration:underline;text-underline-offset:3px}
+.pr-crumb span {color:#9aa8b6}
+.pr-hero h1 {font-size:clamp(2.6rem,4.3vw,5.3rem);line-height:1.13;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+.pr-hero-copy>p:not(.pr-category) {font-size:clamp(1.08rem,1.55vw,1.5rem);line-height:1.53;max-width:25em;margin:17px 0 26px;color:#deebf7}
+.pr-root .pr-category {font-size:.8rem;font-weight:580;line-height:1.45;letter-spacing:.03em;color:#afc3d7;margin:0 0 9px}
+.pr-primary,.pr-link {display:inline-flex;align-items:center;gap:10px;min-height:42px;line-height:1.4}
+.pr-root .pr-primary {background:#cb1429;color:white;font-size:.95rem;font-weight:650;border-radius:4px;padding:12px 15px}
+.pr-root .pr-primary:hover {background:#ec2033}
+.pr-root .pr-link {font-size:.94rem;font-weight:560;color:#e7f1fe}
+.pr-root .pr-link:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.pr-actions {display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap}
+.pr-hero-photo {position:relative;min-width:0;background:#183047;border-radius:6px;overflow:hidden}
+.pr-hero-photo>img {display:block;width:100%;height:clamp(298px,30vw,515px);object-fit:cover;object-position:50% 48%}
+.pr-hero-photo figcaption {position:absolute;bottom:10px;right:12px;padding:3px 7px;border-radius:3px;font-size:.71rem;color:#fff;background:#091929ab}
+.pr-directory-hero .pr-hero-photo>img {object-position:50% 51%}
+.pr-elevator-tv .pr-hero-photo>img,.pr-elevator-poster .pr-hero-photo>img,.pr-digital-frame .pr-hero-photo>img {height:auto;aspect-ratio:1.96}
+.pr-formats {padding-block:clamp(38px,5vw,78px) clamp(56px,6vw,105px);scroll-margin-top:90px}
+.pr-list-heading {display:flex;align-items:end;gap:18px;justify-content:space-between;margin-bottom:23px}
+.pr-root h2 {font-size:clamp(1.55rem,2.6vw,2.8rem);font-weight:620;line-height:1.25;letter-spacing:-.035em}
+.pr-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(15px,1.9vw,31px)}
+.pr-card {display:flex;flex-direction:column;grid-column:span 2;min-width:0;border-radius:7px;background:#122a42;border:1px solid var(--pr-line);overflow:hidden}
+.pr-card-cinema,.pr-card-geo {grid-column:span 3}
+.pr-card-image {width:100%;overflow:hidden;background:#18334a;aspect-ratio:1.7}
+.pr-card-cinema .pr-card-image,.pr-card-geo .pr-card-image {aspect-ratio:2.25}
+.pr-card-image>img {width:100%;height:100%;display:block;object-fit:cover;transition:transform .28s}
+.pr-card:hover .pr-card-image>img {transform:scale(1.025)}
+.pr-card-copy {padding:clamp(15px,1.5vw,23px);flex:1}
+.pr-card-copy>p:last-child {color:#c8d5e1;line-height:1.63;font-size:.96rem;max-width:47em}
+.pr-card-title {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+.pr-card-title h3 {font-size:clamp(1.2rem,2vw,2.1rem);font-weight:610;line-height:1.24;letter-spacing:-.03em}
+.pr-card-title>span {color:#acc2d7;font-size:1.15rem}
+.pr-detail-body {padding-block:clamp(35px,4.9vw,83px) clamp(28px,4.4vw,70px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.85fr);gap:clamp(28px,7vw,120px)}
+.pr-explain h2 {margin:0 0 17px}
+.pr-explain p {color:#d3e0ec;font-size:clamp(1.02rem,1.32vw,1.2rem);line-height:1.84;max-width:54em}
+.pr-explain p+p {margin-top:12px}
+.pr-sources h2 {font-size:1.15rem;line-height:1.4;letter-spacing:0;margin:0 0 8px}
+.pr-root .pr-sources a {display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--pr-line);padding:10px 0;color:#dceafa;font-size:.91rem}
+.pr-return {padding-block:4px 42px}
+.pr-return .pr-link {border-bottom:1px solid #668098}
+@media(max-width:900px) {
+  .pr-hero-grid {grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr);gap:22px}
+  .pr-hero-photo>img {min-height:240px}
+  .pr-card {grid-column:span 3}
+  .pr-card-geo {grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .pr-card-cinema .pr-card-image,.pr-card-geo .pr-card-image {aspect-ratio:1.7}
+}
+@media(max-width:660px) {
+  .pr-root .wrap {width:calc(100% - 36px)}
+  .pr-hero-grid {grid-template-columns:1fr;gap:18px;padding-block:23px}
+  .pr-hero-copy {padding:0}
+  .pr-root .pr-crumb {margin-bottom:21px;font-size:.75rem}
+  .pr-hero h1 {font-size:clamp(2.15rem,9vw,3.05rem)}
+  .pr-hero-copy>p:not(.pr-category) {font-size:1.03rem;line-height:1.55;margin:10px 0 17px}
+  .pr-hero-photo>img {min-height:0;height:auto;aspect-ratio:1.63}
+  .pr-directory-hero .pr-hero-photo>img {aspect-ratio:1.85}
+  .pr-grid {grid-template-columns:1fr;gap:16px}
+  .pr-grid .pr-card {display:block;grid-column:auto}
+  .pr-grid .pr-card-image {aspect-ratio:1.88}
+  .pr-root .pr-formats {padding-block:30px 43px}
+  .pr-list-heading {margin-bottom:13px}
+  .pr-detail-body {grid-template-columns:1fr;gap:24px;padding-block:32px}
+  .pr-explain p {font-size:1.02rem}
+}
+@media(prefers-reduced-motion:reduce) {.pr-card-image>img {transition:none}}
+.pr-hero h1>span {white-space:nowrap}
+
+.pr-hero-photo>.media-format-art,.pr-card-image>.media-format-art{display:block;width:100%}
+.pr-hero-photo>.media-format-art{height:auto;aspect-ratio:680/380}
+.pr-card-image>.media-format-art{height:100%}
+.pr-root .pr-hero-photo .ms-frame > img {aspect-ratio:16/9;object-fit:contain}
+.pr-card .ms-frame,.pr-card .ms-frame > :is(img,video,svg) {height:100%;object-fit:cover}
+.pr-hero-photo:has(.ms-frame video[controls]) figcaption {display:none}

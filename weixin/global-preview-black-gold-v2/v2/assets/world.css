@@ -1,0 +1,66 @@
+.wm-world {padding:clamp(46px,6vw,96px) 0;color:#f0f6fc;background:linear-gradient(160deg,#102c45,#0a2036 67%);scroll-margin-top:65px}
+.wm-head {display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(20px,3vw,38px)}
+.wm-head p {margin:0 0 8px;color:#a8cbdf;font-weight:600;font-size:clamp(12px,1vw,15px)}
+.wm-head h2 {margin:0;color:#f1f7fb;letter-spacing:-.038em;font-size:clamp(31px,4.8vw,76px);line-height:1.08;text-wrap:balance}
+.wm-head>a {flex:none;font-size:clamp(14px,1.15vw,18px);color:#daedf8}.wm-head>a:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.wm-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.1vw,18px);margin:0;padding:0;list-style:none}
+.wm-tile {width:100%;min-width:0;position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:4/3;color:white!important;overflow:hidden;background:#132f48;border:1px solid #7d9cb14a}
+.wm-tile img {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.wm-tile::before {position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(0deg,rgba(2,17,34,.95),rgba(2,17,34,.26) 53%,transparent 80%)}
+.wm-tile span {display:grid;gap:5px;position:relative;padding:clamp(10px,1.22vw,20px);line-height:1.18}
+.wm-tile strong {color:white;font-size:clamp(18px,1.7vw,28px);font-weight:620;letter-spacing:-.035em}
+.wm-tile small {font-size:clamp(12px,1.02vw,16px);color:#e1eef6}
+.wm-world a:focus-visible {outline:3px solid var(--gold-light,#a8e1fd);outline-offset:2px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.wm-tile img{transition:transform .35s ease}.wm-tile:hover img{transform:scale(1.035)}}
+@media(max-width:940px){.wm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.wm-head{display:grid;gap:13px}.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Equal plates form one photographic index, with location names on the images. */
+.v-page-home section.wm-world {
+  background: linear-gradient(180deg,#09121d,#08111b 70%,#060d16);
+  color: #f4f3ee;
+  padding-block: clamp(50px, 6vw, 112px);
+}
+.v-page-home .wm-world .wm-head {gap: 18px 36px; margin-bottom: clamp(20px, 2.45vw, 43px);}
+.v-page-home .wm-world .wm-head p {margin-bottom: 8px; color: var(--gold-light); font-size: clamp(13px, 1vw, 17px); font-weight: 540; letter-spacing: .025em;}
+.v-page-home .wm-world .wm-head h2 {max-width: 18ch; font-size: clamp(35px, 4.55vw, 81px); font-weight: 560; line-height: 1.07; letter-spacing: -.053em;}
+.v-page-home .wm-world .wm-head > a {align-self: end; color: var(--gold-light); font-size: clamp(13px, 1.05vw, 17px);}
+.v-page-home .wm-world .wm-grid {grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(4px,.5vw,9px);}
+.v-page-home .wm-world .wm-tile {border: 0; border-radius: 0; background: #112130;}
+.v-page-home .wm-world .wm-tile::before {background: linear-gradient(0deg,#03101df5 0%,#07121b99 21%,#06121b30 48%,transparent 72%);}
+.v-page-home .wm-world .wm-tile span {gap: 4px; padding: clamp(9px,.9vw,18px);}
+.v-page-home .wm-world .wm-tile strong {color: #fbfaf5; font-size: clamp(16px,1.4vw,25px); font-weight: 575; line-height: 1.16; letter-spacing: -.025em;}
+.v-page-home .wm-world .wm-tile small {font-size: clamp(11px,.85vw,15px); line-height: 1.28; color: #e8edf0;}
+.v-page-home .wm-world .wm-tile:is(:hover,:focus-visible) strong {text-decoration: underline; text-underline-offset: .17em; text-decoration-color: var(--gold-light);}
+@media (min-width:721px) and (max-width:1199px) {
+  .v-page-home .wm-world .wm-grid {grid-template-columns: repeat(3,minmax(0,1fr));}
+}
+@media (max-width:720px) {
+  .v-page-home .wm-world .wm-grid {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px;}
+  .v-page-home .wm-world .wm-head {display: grid; gap: 12px;}
+  .v-page-home .wm-world .wm-head h2 {font-size: clamp(30px,7.5vw,48px);}
+  .v-page-home .wm-world .wm-tile span {padding: 9px;}
+}
+
+.wm-head .wm-reach {font-size:clamp(.85rem,1.25vw,1.05rem);line-height:1.65;color:#cee0eb;letter-spacing:normal;margin-top:10px}
+
+/* The China page offers a short route into the full market directory. */
+.wm-compact {
+  background:linear-gradient(110deg,#102c43,#081926 83%);
+  color:#f1f5f9;border-block:1px solid #354959;scroll-margin-top:64px;
+}
+.wm-compact-inner {
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-block:clamp(23px,2.5vw,38px);
+}
+.wm-compact h2 {margin:0;font-size:clamp(24px,2.4vw,38px);line-height:1.16;letter-spacing:-.035em}
+.wm-compact p {margin:8px 0 3px;color:#c2cfda;font-size:clamp(14px,1.05vw,17px);line-height:1.55}
+.wm-compact .wm-compact-link {display:inline-flex;align-items:center;gap:8px;min-height:38px;color:#e9c679;font-size:14px;font-weight:550}
+.wm-compact ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:clamp(255px,29vw,368px);flex-shrink:0;list-style:none;margin:0;padding:0;gap:10px}
+.wm-compact li a {display:block;color:#e2e8ef;font-size:12px;line-height:1.4}
+.wm-compact img {display:block;width:100%;height:auto;aspect-ratio:1.88;object-fit:cover;margin-bottom:6px}
+.wm-compact a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px) {
+  .wm-compact-inner {display:block;padding-block:22px}
+  .wm-compact ul {width:100%;max-width:340px;gap:8px;margin-top:7px}
+}

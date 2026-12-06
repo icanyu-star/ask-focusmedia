@@ -1,0 +1,16 @@
+.plus-directory-scope {
+  color: #d1cbbd;
+  margin: -4px 0 22px;
+  max-width: 62ch;
+  line-height: 1.6;
+}
+.plus-recovery { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 17px; }
+.plus-recovery > :is(button,a), [data-sc-empty] button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  font: inherit; color: #edcf8d; background: transparent; border: 0;
+  text-decoration: underline; text-underline-offset: .25em; cursor: pointer; padding: 0;
+}
+.plus-recovery [hidden], .net-profile-pane[hidden], .net-options [hidden], #net-choose-match[hidden] {display:none!important}
+.mk-information .net-contact h3 {color:#f3efe6; font-size:1.05rem; margin:0 0 .5em}
+.cw-lead-story a:has(>small:first-child) {gap: .8rem; justify-content: center; padding-block: clamp(30px,5vw,78px)}
+.gg .gg-hint,.gg .gg-credit, .fs-foot {font-size:max(13px,.81rem);line-height:1.45}

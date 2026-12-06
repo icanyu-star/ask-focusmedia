@@ -29,3 +29,8 @@
 .pr-root .pr-hero-photo:has(.mp-format) {align-content:stretch;aspect-ratio:auto}
 @media(max-width:720px){.mp-feature,.mp-activation {grid-template-columns:minmax(0,1fr)}.mp-feature {gap:17px}.mp-activation dl {margin-top:6px}.mp-story a,.mp-team a {min-height:44px;padding-block:11px}.pr-root .mp-format {min-height:122px}}
 @media(min-width:900px){.pr-root .pr-hero-photo.mp-product-proof:has(>img) {width:100%;max-width:590px;justify-self:end}}
+#office-tv {scroll-margin-top:85px}
+.pr-formats .pr-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-formats .pr-grid .pr-card {display:flex;flex-direction:column;grid-column:auto;align-items:stretch}
+@media(max-width:900px){.pr-formats .pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.pr-formats .pr-grid{grid-template-columns:1fr}}

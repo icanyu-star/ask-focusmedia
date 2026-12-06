@@ -96,3 +96,11 @@ body.inside .page-hero #ask,body.inside #reply-input #ask {background:var(--ob-p
 body.inside #ask :is(button,button:hover) {color:var(--ob-base);background:var(--ob-link)}
 body.inside #q::placeholder {color:var(--ob-copy)}
 body:not(.v-site) :focus-visible,body.inside .mast :focus-visible {outline-color:var(--ob-link)}
+
+@media (max-width:360px) {
+  .v-site .v-header .v-head-inner {width:calc(100% - 24px);gap:8px}
+  .v-site .v-header .v-brand img {max-width:74px}
+  .v-site .v-header .v-tools {gap:5px}
+  .v-site .v-header .v-editions {gap:4px}
+  .v-site .v-header .v-menu-btn {width:44px;min-height:44px}
+}

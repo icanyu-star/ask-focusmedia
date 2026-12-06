@@ -1,0 +1,11 @@
+.gg[data-group-globe] .gg-frame {touch-action:pan-y}
+.gg.gg-touch-active .gg-frame {touch-action:none}
+.gg .gg-day-row {position:relative; display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:7px; color:#e3d7bd; font-size:.76rem; letter-spacing:.02em; line-height:1.45; margin:.55rem 0 .1rem; z-index:3; font-variant-numeric:tabular-nums}
+.gg .gg-day-glyph {display:inline-block; width:10px; height:10px; flex:none; border-radius:50%; border:1px solid #c2ac7c; background:linear-gradient(90deg,#eed392 50%,#263449 50%)}
+.gg .gg-touch-mode,.gg .gg-mobile-hint {display:none}
+@media(pointer:coarse),(hover:none) {
+  .gg .gg-touch-mode {display:inline-flex; align-items:center; padding:0 .6rem; min-height:40px; margin-block:-5px; gap:.4em; font:inherit; color:#f0cf89; cursor:pointer; background:none; border:0; text-decoration:underline; text-underline-offset:.22em}
+  .gg .gg-touch-mode[aria-pressed=true] {color:#faf4e7}
+  .gg .gg-mobile-hint {display:inline}
+  .gg .gg-desktop-hint {display:none}
+}

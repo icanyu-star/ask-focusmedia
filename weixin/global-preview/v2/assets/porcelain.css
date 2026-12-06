@@ -109,6 +109,7 @@ body.v-site .v-footer,.v-site:not(:is(.v-page-home,.v-page-visual-review)) .v-fo
 .pp-page :is(.pp-story-copy p,.pp-support-inner>div>p:not(.pp-label),.pp-overseas-format>.wrap>p,.pp-review small,.pp-review p,.pp-submit small,.pp-story-place span) {color:var(--pc-copy)}
 .pp-page .pp-receipt {color:var(--pc-ink)}
 .pp-page .pp-gallery-window {scrollbar-color:var(--pc-edge) var(--pc-wash)}
+.pp-page .pp-market-strip a {color:var(--pc-link)}
 .pp-page .pp-market-strip select,.pp-page #property-form :is(select,input,textarea,option) {color:var(--pc-ink);background:var(--pc-white);border-color:var(--pc-edge);color-scheme:light}
 .pp-page #property-form :is(input,textarea)::placeholder {color:var(--pc-copy)}
 .pp-page .pp-review a {background:var(--pc-deep);color:white}

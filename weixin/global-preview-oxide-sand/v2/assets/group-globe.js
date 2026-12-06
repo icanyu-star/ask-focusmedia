@@ -416,7 +416,8 @@
         if(u===1)tween=null;
         dirty=true;
       }else if(!paused&&!hover&&!gesture){
-        camera.lon=wrap(camera.lon+dt*.0000165);dirty=true;
+        // As the surface rotates east, the longitude facing the viewer moves west.
+        camera.lon=wrap(camera.lon-dt*.0000165);dirty=true;
       }
       if(dirty){paint(now);dirty=false;}
       if(tween||(!paused&&!hover&&!gesture))schedule();else last=0;

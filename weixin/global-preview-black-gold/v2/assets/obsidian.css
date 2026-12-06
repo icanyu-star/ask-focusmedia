@@ -1,0 +1,98 @@
+/* Obsidian & Gold. Shared surfaces from the selected 02 design board. */
+:root {
+  color-scheme:dark;
+  --ob-base:#101213; --ob-panel:#191b1b; --ob-raised:#252726;
+  --ob-ink:#f3efe6; --ob-copy:#c9c5bb; --ob-link:#ddb364; --ob-logo:#d09400;
+  --ob-rule:#494940; --ob-edge:#79776c; --ob-ivory:#edeae2; --ob-dark:#262622;
+  --pc-paper:var(--ob-base); --pc-white:var(--ob-panel); --pc-wash:var(--ob-raised);
+  --pc-ink:var(--ob-ink); --pc-copy:var(--ob-copy); --pc-link:var(--ob-link);
+  --pc-line:var(--ob-rule); --pc-edge:var(--ob-edge); --pc-lapis:#594c36;
+  --pc-deep:#0c0d0e; --pc-gold:var(--ob-logo); --pc-onblue:var(--ob-ink); --pc-ice:var(--ob-copy);
+  --ink:var(--ob-ink); --muted:var(--ob-copy); --paper:var(--ob-base);
+  --navy:var(--ob-base); --ice:var(--ob-raised); --line:var(--ob-rule); --blue:var(--ob-link);
+  color:var(--ob-ink); background:var(--ob-base); accent-color:var(--ob-link);
+}
+body.v-site :focus-visible,.v-site:not(:is(.v-page-home,.v-page-visual-review)) :is(a,button,input,select,textarea,summary):focus-visible {outline-color:var(--ob-link)}
+body.v-site .v-header,body.v-site.v-page-home .v-header {color:var(--ob-ink);background:var(--ob-base);border-color:var(--ob-rule)}
+body.v-site .v-header :is(.v-desknav a,.v-language,.v-editions a,.v-menu-btn),body.v-site.v-page-home .v-header .v-menu-btn {color:var(--ob-ink)}
+body.v-site .v-header .v-menu-btn i {background:currentColor}
+body.v-site .v-header :is(.v-editions a.is-selected,.v-desknav a:hover,.v-desknav a[aria-current]) {color:var(--ob-link)}
+body.v-site #v-mobile-nav,body.v-site.v-page-home #v-mobile-nav {color:var(--ob-ink);background:var(--ob-panel);border-color:var(--ob-rule);box-shadow:0 12px 38px #0006}
+body.v-site #v-mobile-nav :is(a,button) {color:var(--ob-ink);border-color:var(--ob-rule)}
+body.v-site #v-mobile-nav a[aria-current] {color:var(--ob-link);border-left-color:var(--ob-logo);background:var(--ob-raised)}
+body.v-site .v-footer,.v-site:not(:is(.v-page-home,.v-page-visual-review)) .v-footer {--ia-space:#0c0d0e;background:#0c0d0e;border-color:var(--ob-rule)}
+body.v-site .v-footer .v-foot-base {border-color:var(--ob-rule)}
+body.v-site .v-footer .v-foot-main a:is(:hover,:focus-visible) {color:var(--ob-link)}
+body.v-site .v-modal {box-shadow:0 18px 70px #0007}
+.v-site :is(.v-mini,.home-closing-ask,.mk-copy) .v-askbox button,
+.v-site .v-primary,.v-site .campaign-brief .v-primary,
+.v-site .pr-root .pr-primary,.v-site .pp-submit button,.v-site .cw-btn:not(.cw-quiet),
+.v-page-ask #ac-send,.v-page-ask #ac-send:enabled:hover {color:var(--ob-base);background:var(--ob-link);border-color:var(--ob-link)}
+.v-site .pr-root .pr-primary:hover,.v-site .pp-submit button:hover,.v-site .v-primary:hover {background:#efcb86;color:var(--ob-base)}
+body.v-site :is(.v-split,.campaign-brief) a.v-primary,body.v-site :is(.v-split,.campaign-brief) a.v-primary .v-arrow {color:var(--ob-base)}
+body.v-site :is(.v-row-link,.v-contact article>a):hover,.v-site .v-split .v-row-link:hover {color:#f6daa1}
+.v-site input,.v-site textarea,.v-site select,.v-site option,
+.net-directory .net-filter :is(input,select),.net-directory .net-share :is(button,input),
+.v-site .cw-filters select,.v-page-investors :is(.sc-field select,.sc-search input,.sc-pagination button),
+.pp-page .pp-market-strip select,.pp-page #property-form :is(select,input,textarea,option) {color-scheme:dark}
+.v-site:not(.v-page-home) :is(.mk-copy,.pr-hero,.cw-lead-copy,.cw-briefhead,.cw-source,.ht-hero-in,.nr-index,.nr-story,.pp-hero-inner,.net-title,.sc-ir-top,.v-city-head) h1,
+.v-site .mk-detail .mk-copy h1 {color:var(--ob-link)}
+.v-site :is(.ms-cover,.ms-tone-1,.ms-tone-2,.ms-tone-3) {--edge:#68665b;--light:#a78a51;background:linear-gradient(121deg,#1a1c1d,#343531 62%,#202222);color:var(--ob-ink)}
+.v-site .ms-frame,.v-site .ms-frame video {background:var(--ob-base)}
+.v-site .ms-caption small {color:var(--ob-copy)}
+
+/* Reports and case results retain the ivory data-paper of the design board. */
+.v-site .cw-lead-story,.v-site .cw-metric {--cw-dim:#4c4a43;--cw-gold:#6a4c19;background:var(--ob-ivory);border-color:#b9b5a7;border-top-color:var(--ob-logo);color:var(--ob-dark)}
+.v-site .cw-card:is(:hover,:focus-visible) {background:#272925}
+.v-site .cw .cw-source-raw {background:var(--ob-panel)}
+.v-site .nr-source,.v-site .nr-body {border-color:var(--ob-rule)}
+.v-site .ht-hero,.v-page-investors .sc-ir-hero::before,
+:is(.v-page-about,.v-page-contact) .v-city-head {background-color:var(--ob-base);background-blend-mode:luminosity,normal;box-shadow:inset 0 0 0 100vmax #10121363}
+.v-site .ht .ht-date,.v-site .ht .ht-tab[aria-selected=true] span,.v-site .ht-capital strong {color:var(--ob-link)}
+.v-page-investors .sc-ir-top .sc-report-feature {background:var(--ob-ivory);color:var(--ob-dark)}
+.v-page-investors .sc-ir-top .sc-report-feature :is(h2,p,small) {color:#3c3c36}
+.v-page-investors .sc-report-feature .sc-report-year {color:#74531d;border-color:#aca99e}
+.v-page-investors .sc-ir-top .sc-report-feature .sc-button {color:var(--ob-ink);background:var(--ob-base)}
+.v-page-investors .sc-ir-top .sc-report-feature .sc-button:hover {background:#383a36}
+.v-page-investors .sc-ir-top .sc-ticker b {color:var(--ob-link)}
+.pp-page .pp-hero::after {background:linear-gradient(90deg,#101213f5,#161716cf 40%,#1b1a1730 84%)}
+.pp-page .pp-regions {background:var(--ob-base);border-color:var(--ob-edge)}
+.pp-page .pp-regions button[aria-pressed=true] {background:var(--ob-link);color:var(--ob-base)}
+.pp-page .pp-review a {color:var(--ob-ink);background:var(--ob-base)}
+.pp-page .pp-controls button[aria-pressed=true] {background:var(--ob-raised);border-color:var(--ob-link)}
+.v-site .v-city-head>div>p,.v-site .ht-hero-in p {color:var(--ob-ink)}
+
+/* The market directory and country pages. Globe visuals are in the home edition. */
+.v-page-network .net-hero {color:var(--ob-ink);background:radial-gradient(ellipse at 72% 36%,#39382f 0%,#202120 35%,#101213 73%)}
+.net-hero .net-view,.net-hero .net-list-screen,.net-hero .net-rail-bar button {background:var(--ob-panel);color:var(--ob-ink);border-color:var(--ob-edge)}
+.net-hero .net-tabs button[aria-pressed=true] {color:var(--ob-link)}
+.net-hero .net-view button[aria-pressed=true],.net-hero .net-list-screen a[aria-current=true],
+.v-page-network .net-directory :is(.net-options,.net-cities) a[aria-current=true] {background:var(--ob-link);color:var(--ob-base);border-color:var(--ob-link)}
+.net-hero .net-active::before {background:linear-gradient(90deg,#111211f2,#141512c9 48%,#1617153b)}
+.net-hero .net-active .np-btn {color:var(--ob-link)!important}
+.net-hero .net-rail,.net-hero .net-tabs,.net-directory .np-credit,.mk-detail .mk-national-map summary {border-color:var(--ob-rule)}
+.net-featured,.net-directory .net-options {scrollbar-color:var(--ob-edge) var(--ob-base)}
+.net-directory .net-city-art figcaption {color:var(--ob-ink);background:var(--ob-raised)}
+.net-directory :is(.np-credit,.net-list-screen a small) {color:var(--ob-copy)}
+.net-directory .net-options a[aria-current=true] small {color:#333128;opacity:1}
+.mk-detail .listing-quote {border-color:var(--ob-logo)}
+
+/* Archival text, downloadable disclosures, indexes and search pages. */
+body:not(.v-site) {color:var(--ob-ink);background:var(--ob-base)}
+body:not(.v-site)>header {color:var(--ob-ink);border-color:var(--ob-rule)}
+body:not(.v-site)>header a {color:var(--ob-ink)}
+body:not(.v-site) main a {color:var(--ob-link)}
+body:not(.v-site) :is(main h1,.page-hero h1,.lib-item h1) {color:var(--ob-link)}
+body:not(.v-site) :is(small,.meta,.lib-count,.lib-meta,.collection,.lib-card small,.lib-hits summary,.lib-hits li p) {color:var(--ob-copy)}
+body:not(.v-site) :is(li,details,.lib-card,.lib-tabs,.lib-row) {border-color:var(--ob-rule)}
+body:not(.v-site) :is(main input,main select,.lib-search>div,.lib-search input) {background:var(--ob-panel);color:var(--ob-ink);border-color:var(--ob-edge);color-scheme:dark}
+body:not(.v-site) :is(main button,.lib-tabs a[aria-current],.lib-files a:first-child) {background:var(--ob-link);color:var(--ob-base);border-color:var(--ob-link)}
+body:not(.v-site) :is(.lib-tabs a,.lib-files a):not([aria-current]):not(:first-child) {color:var(--ob-link);border-color:var(--ob-edge)}
+body:not(.v-site) :is(.lib-item,.lib-wrap,.lib-p,.lib-page-text) {color:var(--ob-ink)}
+body:not(.v-site) :is(.section-index a::after,.listing a::after,.library-search,.source-note a) {color:var(--ob-link)}
+body:not(.v-site) :is(.inside,.browse,.reading,.sitefoot,.mast,.dropdown),body.inside .dropdown,body.chatting .dropdown {background:var(--ob-base);color:var(--ob-ink);border-color:var(--ob-rule)}
+body.inside .contact a:hover,body.inside .page-hero,body.inside .turn .user-query {background:var(--ob-raised)}
+body.inside .page-hero #ask,body.inside #reply-input #ask {background:var(--ob-panel);color:var(--ob-ink);border-color:var(--ob-edge)}
+body.inside #ask :is(button,button:hover) {color:var(--ob-base);background:var(--ob-link)}
+body.inside #q::placeholder {color:var(--ob-copy)}
+body:not(.v-site) :focus-visible,body.inside .mast :focus-visible {outline-color:var(--ob-link)}

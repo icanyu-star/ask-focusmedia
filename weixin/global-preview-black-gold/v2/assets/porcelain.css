@@ -1,0 +1,186 @@
+/* Porcelain & Lapis — the same paper, ink and signal colors on both editions. */
+:root {
+  color-scheme:light;
+  --pc-paper:#f7f8f6; --pc-white:#fff; --pc-wash:#ecf1f7;
+  --pc-ink:#132c52; --pc-copy:#3f556d; --pc-link:#1646a9;
+  --pc-line:#c1cdda; --pc-edge:#9bafc5; --pc-lapis:#1248b0;
+  --pc-deep:#102e72; --pc-gold:#d09400; --pc-onblue:#f5f8ff; --pc-ice:#d8e6ff;
+}
+body.v-site,
+.v-site:not(:is(.v-page-home,.v-page-visual-review)) {
+  --ia-space:var(--pc-paper); --ia-surface:var(--pc-white); --ia-panel:var(--pc-wash);
+  --ia-ink:var(--pc-ink); --ia-muted:var(--pc-copy); --ia-rule:var(--pc-line);
+  --ia-gold:var(--pc-gold); --ia-light:var(--pc-link);
+  --paper:var(--pc-paper); --ink:var(--pc-ink); --navy:var(--pc-deep);
+  --muted:var(--pc-copy); --line:var(--pc-line); --red:var(--pc-link);
+  color:var(--pc-ink); background:var(--pc-paper);
+}
+body.v-site .v-header { background:var(--pc-paper); color:var(--pc-ink); border-color:var(--pc-line); }
+.v-site .v-header :is(.v-desknav a,.v-editions a,.v-language,.v-menu-btn) {color:var(--pc-ink)}
+.v-site .v-header :is(.v-employee,.v-editions a:not(.is-selected)) {color:var(--pc-copy)}
+.v-site .v-editions a+a::before {border-color:var(--pc-line)}
+.v-site .v-desknav a:is(:hover,:focus-visible,[aria-current="page"]),.v-site .v-editions a.is-selected {color:var(--pc-link)}
+.v-site .v-header .v-menu-btn i {background:currentColor}
+body.v-site #v-mobile-nav {
+  background:var(--pc-white); color:var(--pc-ink); border-color:var(--pc-line);
+  box-shadow:0 14px 30px #152d4821; max-height:calc(100vh - var(--header));overflow-y:auto;
+}
+.v-site #v-mobile-nav :is(a,button) {border-color:var(--pc-line);color:var(--pc-ink)}
+.v-site #v-mobile-nav a[aria-current] {background:var(--pc-wash);border-left-color:var(--pc-gold);color:var(--pc-link)}
+.v-site .v-modal,.v-site:not(:is(.v-page-home,.v-page-visual-review)) .v-modal {
+  background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-line);box-shadow:0 20px 70px #102e7233;
+}
+.v-site .v-modal :is(p,button) {color:var(--pc-copy)}
+body.v-site .v-footer,.v-site:not(:is(.v-page-home,.v-page-visual-review)) .v-footer {
+  color:var(--pc-onblue);background:var(--pc-deep);border-color:#44629b;
+}
+.v-site .v-footer .v-foot-main :is(p,a) {color:var(--pc-onblue)}
+.v-site .v-footer .v-foot-main a:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-decoration-color:var(--pc-gold);text-underline-offset:4px}
+.v-site .v-footer .v-foot-base {color:var(--pc-ice);border-color:#526fa4}
+.v-site .v-mini, .v-site .home-closing-ask {background:var(--pc-wash);border-color:var(--pc-line);color:var(--pc-ink)}
+.v-site .v-mini>button,.v-site .v-mini>button span {color:var(--pc-link)}
+.v-site :is(.v-mini,.home-closing-ask,.mk-copy) .v-askbox {color:var(--pc-ink);background:var(--pc-white);border:1px solid var(--pc-edge);box-shadow:none}
+.v-site :is(.v-mini,.home-closing-ask,.mk-copy) .v-askbox input {color:var(--pc-ink)}
+.v-site :is(.v-mini,.home-closing-ask,.mk-copy) .v-askbox input::placeholder {color:var(--pc-copy);opacity:1}
+.v-site :is(.v-mini,.home-closing-ask,.mk-copy) .v-askbox button,
+.v-site .v-primary,.v-site .campaign-brief .v-primary {color:white;background:var(--pc-link);border-color:var(--pc-link)}
+.v-site:not(:is(.v-page-home,.v-page-visual-review)) :is(a,button,input,select,textarea,summary):focus-visible {outline-color:#3583e2;outline-offset:3px}
+
+/* Market explorer: the interactive earth and its controls share one blue stage. */
+.v-page-network .net-hero {background:linear-gradient(112deg,#102e72,#1248b0);color:white;--ia-light:#fff;--ia-muted:var(--pc-ice);--ia-space:var(--pc-deep)}
+.net-hero .net-title>.np-kicker,.net-hero :is(.net-deck,.net-intro,.net-tabs button,.net-rail-bar,.net-view button) {color:var(--pc-ice)}
+.net-hero .net-tabs button[aria-pressed=true] {color:white;border-color:var(--pc-gold)}
+.net-hero .net-view button[aria-pressed=true] {color:var(--pc-deep);background:white;border-color:white}
+.net-hero .net-active .np-btn {color:white!important;border-color:var(--pc-gold)}
+.net-hero .net-view,.net-hero .net-list-screen,.net-hero .net-rail-bar button {background:var(--pc-deep);border-color:#718cc2;color:white}
+.net-hero .net-list-screen a[aria-current=true] {background:white;color:var(--pc-deep)}
+.net-hero .gg :is(.gg-tools,.gg-find) {background:#10377d;color:white;border-color:#839dc8}
+.net-hero .gg-hint,.net-hero .gg-credit {color:var(--pc-ice)}
+.v-page-network .net-directory :is(.net-filter,.net-profile) {background:var(--pc-white);border-color:var(--pc-line);color:var(--pc-ink)}
+.net-directory .net-profile p,.net-directory .net-profile .net-source,.net-directory .net-filter label {color:var(--pc-copy)}
+.net-directory .net-filter :is(input,select),.net-directory .net-share :is(button,input) {background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-edge);color-scheme:light}
+.net-directory .net-filter input::placeholder {color:var(--pc-copy)}
+.net-directory .net-options a,.net-directory .net-cities a,.net-directory .net-pills li {color:var(--pc-ink);background:var(--pc-wash);border-color:var(--pc-line)}
+.v-page-network .net-directory :is(.net-options,.net-cities) a[aria-current=true] {background:var(--pc-link);color:white;border-color:var(--pc-link)}
+.net-directory :is(.net-figures dt,.net-figures p,.net-listed,.net-note,.net-share span) {color:var(--pc-copy)}
+.net-directory :is(.net-contact a,.net-link,.net-figures dd,.net-figures a,.net-listed a,.np-credit a) {color:var(--pc-link)}
+.mk-detail .mk-cover {color:var(--pc-ink);background:var(--pc-paper);border-color:var(--pc-line)}
+.mk-detail .mk-cover :is(.mk-market-image,.mk-city-grid) {border-color:var(--pc-gold)}
+.mk-detail :is(.mk-copy h1,.mk-information h2,.mk-national-map summary,.mk-profile-link,.mk-national-copy h2) {color:var(--pc-ink)}
+.mk-detail :is(.mk-copy p,.mk-copy nav,.mk-locations span,.mk-photo-credit,.mk-information .net-contact h4,.mk-information .net-note,.mk-information .mk-listed-note,.mk-national-map summary span,.mk-national-copy p,.mk-national-copy .mk-map-authority) {color:var(--pc-copy)}
+.mk-detail :is(.mk-map,.mk-map-links a,.mk-actions a,.mk-photo-credit a,.mk-contact-action,.mk-locations strong,.mk-locations i,.mk-information .net-link,.mk-information .net-contact a) {color:var(--pc-link)}
+.mk-detail .mk-information .net-pills li {color:var(--pc-ink);background:var(--pc-wash);border-color:var(--pc-line)}
+.mk-detail .mk-status {color:var(--pc-link)}
+.mk-detail {color:var(--pc-ink);background:var(--pc-paper)}
+
+/* Products, portfolios and editorial reading surfaces. */
+.v-site .pr-root .pr-hero,.v-site .cw-lead {background:var(--pc-paper);border-color:var(--pc-line)}
+.v-site .pr-root,.v-site .cw {color:var(--pc-ink)}
+.v-site .pr-root :is(.pr-crumb,.pr-crumb span,.pr-card-copy>p:last-child,.pr-explain p,.pr-hero-copy>p:not(.pr-category)) {color:var(--pc-copy)}
+.v-site .pr-root :is(.pr-sources a,.pr-link,.pr-card-title>span) {color:var(--pc-link)}
+.v-site .pr-root .pr-primary,.v-site .pp-submit button {background:var(--pc-link);color:white;border-color:var(--pc-link)}
+.v-site .pr-root .pr-primary:hover,.v-site .pp-submit button:hover {background:var(--pc-deep);color:white}
+.v-site .pr-root .pr-card {background:var(--pc-white);border-color:var(--pc-line)}
+.v-site .pr-root .pr-card:is(:hover,:focus-visible) {border-color:var(--pc-link)}
+.v-site .cw-lead-story,.v-site .cw-metric {color:var(--pc-onblue);background:var(--pc-deep);border-color:var(--pc-deep);border-top-color:var(--pc-gold);--cw-dim:var(--pc-ice);--cw-gold:white}
+.v-site .cw-filters select {background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-edge);color-scheme:light}
+.v-site .cw-card {background:var(--pc-white);border-color:var(--pc-line)}
+.v-site .cw-card:is(:hover,:focus-visible) {background:#f1f5fb;border-color:var(--pc-link)}
+.v-site .cw :is(.cw-lead-copy p,.cw-briefhead>p,.cw-card-notes p,.cw-card-proof span,.cw-copy p,.cw-source-raw,.cw-source-raw p,.cw-record-body p) {color:var(--pc-copy)}
+.v-site .cw-btn {background:var(--pc-link);color:white}
+.v-site .cw-btn.cw-quiet {background:var(--pc-white);color:var(--pc-link);border-color:var(--pc-edge)}
+.v-site .nr-index,.v-site .nr-story {color:var(--pc-ink);background:var(--pc-paper)}
+.v-site .nr-index h1 {border-bottom-color:var(--pc-gold)}
+.v-site .nr-row {color:var(--pc-ink);border-color:var(--pc-line)}
+.v-site :is(.nr-intro,.nr-body p,.nr-source,.nr-meta) {color:var(--pc-copy)}
+.v-site :is(.nr-back,.nr-arrow,.nr-source a,.nr-row:hover h3,.nr-meta time) {color:var(--pc-link)}
+
+/* Property and corporate pages: keep imagery and white copy together. */
+.pp-page .pp-hero {color:white}
+.pp-hero::after {background:linear-gradient(90deg,#102e72f5,#103a7bcc 37%,#10326d30 76%)}
+.v-site .pp-hero-inner .pp-label {color:var(--pc-ice)}
+.pp-hero .pp-hero-actions>a {color:white;text-decoration-color:var(--pc-gold)}
+.pp-page .pp-regions {background:white;border-color:var(--pc-edge)}
+.pp-page .pp-regions button {color:var(--pc-link)}
+.pp-page .pp-regions button[aria-pressed=true] {background:var(--pc-lapis);color:white}
+.pp-page :is(.pp-label,.pp-controls button,.pp-story-copy a,.pp-contact-card a,.pp-device-grid a,.pp-coverage-source,.pp-contact-card .pp-directory,.pp-support a) {color:var(--pc-link)}
+.pp-page :is(.pp-controls button,.pp-review button) {border-color:var(--pc-edge);background:var(--pc-white);color:var(--pc-link)}
+.pp-page :is(.pp-controls button,.pp-review button):hover {background:var(--pc-wash)}
+.pp-page :is(.pp-story-copy p,.pp-support-inner>div>p:not(.pp-label),.pp-overseas-format>.wrap>p,.pp-review small,.pp-review p,.pp-submit small,.pp-story-place span) {color:var(--pc-copy)}
+.pp-page .pp-receipt {color:var(--pc-ink)}
+.pp-page .pp-gallery-window {scrollbar-color:var(--pc-edge) var(--pc-wash)}
+.pp-page .pp-market-strip a {color:var(--pc-link)}
+.pp-page .pp-market-strip select,.pp-page #property-form :is(select,input,textarea,option) {color:var(--pc-ink);background:var(--pc-white);border-color:var(--pc-edge);color-scheme:light}
+.pp-page #property-form :is(input,textarea)::placeholder {color:var(--pc-copy)}
+.pp-page .pp-review a {background:var(--pc-deep);color:white}
+:is(.v-page-about,.v-page-contact) .v-city-head {
+  background-image:linear-gradient(90deg,#102e72ed,#1248b095 58%,#0c265b38),url("/ask-focusmedia/weixin/global-preview-black-gold/v2/assets/brand-life.webp");
+  background-color:var(--pc-deep);color:white;
+}
+.v-page-contact .v-city-head {background-image:linear-gradient(90deg,#102e72ed,#1248b092 58%,#0c265b38),url("/ask-focusmedia/weixin/global-preview-black-gold/v2/assets/brand-architecture.webp")}
+.v-site .campaign-brief {background:var(--pc-wash);color:var(--pc-ink);border-bottom:1px solid var(--pc-line)}
+.v-site .campaign-brief p {color:var(--pc-copy)}
+.v-site :is(.v-row-link,.v-contact article>a,.about-capital-years li strong) {color:var(--pc-link)}
+.v-site .about-capital-years li {border-color:var(--pc-line)}
+.v-site .v-contact article>a:hover,.v-site .v-split .v-row-link:hover {color:var(--pc-deep);text-decoration:underline}
+
+/* Disclosures and milestones. */
+.v-page-investors .sc-ir-hero::before {
+  background:linear-gradient(90deg,#102e72f2 0%,#1248b0c9 52%,#123971a3),url("/ask-focusmedia/weixin/global-preview-black-gold/v2/assets/brand-architecture.webp") center 57% / cover;
+}
+.v-page-investors .sc-ir-top .sc-ticker b {color:white}
+.v-page-investors .sc-ir-top .sc-report-feature {background:var(--pc-paper);color:var(--pc-ink)}
+.v-page-investors .sc-report-feature .sc-report-year {color:var(--pc-link);border-color:var(--pc-line)}
+.v-page-investors .sc-ir-top .sc-report-feature .sc-button {background:var(--pc-link)}
+.v-page-investors .sc-field select,.v-page-investors .sc-search input,.v-page-investors .sc-pagination button {background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-edge);color-scheme:light}
+.v-page-investors .sc :is(.sc-search,.sc-field,.sc-search input::placeholder) {color:var(--pc-copy)}
+.v-page-investors .sc :is(.sc-doc-info a:hover,.sc-link:hover,.sc-gov-link:hover) {color:var(--pc-link)}
+.v-site .ht {--ht-signal:var(--pc-gold);--ht-ink:var(--pc-ink);--ht-dim:var(--pc-copy);--ht-line:var(--pc-line)}
+.v-site .ht-hero {background:linear-gradient(90deg,#102e72f5,#1248b0a3 62%,#0f33733d),url("/ask-focusmedia/weixin/global-preview-black-gold/v2/assets/brand-city.webp") center 56% / cover}
+.v-site .ht-hero-in {color:white}
+.v-site .ht .ht-mark {filter:none}
+.v-site .ht-travel button {background:var(--pc-white);color:var(--pc-link);border-color:var(--pc-edge)}
+.v-site .ht-travel button:not(:disabled):hover {background:var(--pc-wash)}
+.v-site .ht-rail {scrollbar-color:var(--pc-edge) var(--pc-wash)}
+.v-site .ht-range a:hover {color:var(--pc-link)}
+.v-site .ht-event {background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-line)}
+.v-site .ht-copy h2 {color:var(--pc-ink)}
+.v-site .ht :is(.ht-copy>p,.ht-copy .ht-aside,.ht-proof summary,.ht-proof-row blockquote){color:var(--pc-copy)}
+.v-site .ht-event .ht-date {color:var(--pc-link)}
+.v-site .ht-tab::after {background:var(--pc-line)}
+
+/* The local assistant keeps its existing behavior and public display modes. */
+.v-page-ask .ask-canvas {color:var(--pc-ink);--chat-border:var(--pc-line);background:var(--pc-wash)}
+.v-page-ask .ac-room {color:var(--pc-ink);background:var(--pc-white);border-color:var(--pc-line);border-top-color:var(--pc-gold);box-shadow:0 16px 55px #132c5214}
+.v-page-ask .ac-header,.v-page-ask .ac-controls {background:var(--pc-paper)}
+.v-page-ask .ac-header h1,.v-page-ask #ac-start h2,.v-page-ask .ac-content,.v-page-ask #ac-input {color:var(--pc-ink)}
+.v-page-ask #ac-status,.v-page-ask #ac-input::placeholder {color:var(--pc-copy)}
+.v-page-ask :is(#ac-new,.ac-suggestion,#ac-copy,#ac-external) {color:var(--pc-link);border-color:var(--pc-edge);background:var(--pc-white)}
+.v-page-ask :is(#ac-new,.ac-suggestion,#ac-copy,#ac-external):hover {background:var(--pc-wash);border-color:var(--pc-link)}
+.v-page-ask .ac-user .ac-content {background:var(--pc-wash)}
+.v-page-ask #ac-form {background:var(--pc-white);border-color:var(--pc-edge)}
+.v-page-ask #ac-send,.v-page-ask #ac-send:enabled:hover {background:var(--pc-link);color:white}
+.v-site .ac-reader,.v-site .ac-reader>header,.v-site .ac-reader #ac-reader-text {background:var(--pc-paper);color:var(--pc-ink)}
+.v-site .ac-reader #ac-reader-text :is(p,a) {color:var(--pc-copy)}
+.v-site .ht-capital a {color:var(--pc-ink);border-color:var(--pc-line)}
+.v-site .ht-capital strong {color:var(--pc-link)}
+.v-page-investors .sc-search input::placeholder {color:var(--pc-copy);opacity:1}
+
+/* China market pages reuse the home chapters inside the market article. */
+.mk-detail {
+  --paper:var(--pc-paper);--ink:var(--pc-ink);--muted:var(--pc-copy);
+  --surface:var(--pc-wash);--rule:var(--pc-line);--gold:var(--pc-gold);--gold-light:var(--pc-link);
+}
+.mk-detail .listing-quote {color:var(--pc-copy);border-color:var(--pc-gold)}
+.mk-detail .listing-quote :is(.listing-code,.listing-value strong) {color:var(--pc-ink)}
+.mk-detail .listing-source,.mk-detail .net-figures :is(dt,p),.mk-detail .net-listed {color:var(--pc-copy)}
+.mk-detail .net-figures :is(dd,a),.mk-detail .net-listed a {color:var(--pc-link)}
+.mk-detail .home-property p {color:var(--pc-copy)}
+body.v-site .v-footer {--ia-space:var(--pc-deep)}
+body.v-site .v-footer .v-foot-main p {color:var(--pc-onblue)}
+body.v-site .v-footer :is(.v-foot-base,.v-photo-credit) {color:var(--pc-ice)}
+.pp-page .pp-hero-inner .pp-label {color:var(--pc-ice)}
+.net-hero .gg .gg-reticle {color:var(--pc-ice)}
+@media(max-width:640px) {
+  .net-hero .net-title .net-intro {order:3;margin:0 0 16px;max-width:38em}
+}

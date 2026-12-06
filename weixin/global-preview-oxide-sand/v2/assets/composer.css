@@ -1,0 +1,36 @@
+/* The text has a full row. Both actions sit in their own row at the lower right. */
+body.v-site form.v-askbox[data-fm-composer],
+body.v-site #ac-form[data-fm-composer] {
+  --compose-ink:var(--ob-ink,var(--pc-ink,#122e47));
+  --compose-muted:var(--ob-copy,var(--pc-copy,#536577));
+  --compose-accent:var(--ob-link,var(--pc-link,#204b94));
+  display:flex; flex-direction:column; align-items:stretch; gap:3px;
+  width:100%; height:auto; min-width:0; box-sizing:border-box;
+  padding:12px 12px 8px 17px; border-radius:16px; text-align:start;
+}
+body.v-site form[data-fm-composer] textarea,
+body.v-site #ac-form[data-fm-composer] #ac-input {
+  box-sizing:border-box; display:block; width:100%; min-width:0; flex:none;
+  margin:0; border:0; background:transparent; color:var(--compose-ink);
+  font:inherit; font-size:16px; line-height:1.45; min-height:2.9em; max-height:9em;
+  padding:0; resize:none; outline:0; text-align:start; overscroll-behavior:contain;
+}
+body.v-site form[data-fm-composer] textarea::placeholder {color:var(--compose-muted);opacity:1}
+body.v-site form[data-fm-composer] .fm-compose-bottom {display:flex;align-items:end;justify-content:space-between;gap:8px;min-width:0}
+body.v-site form[data-fm-composer] .fm-compose-actions {display:flex;align-items:center;gap:3px;flex:none;margin-inline-start:auto}
+body.v-site form[data-fm-composer] .fm-voice-status {font-size:12px;line-height:1.45;color:var(--compose-muted);padding-bottom:3px;overflow-wrap:anywhere}
+body.v-site form[data-fm-composer] .fm-voice-status:empty {display:none}
+body.v-site form[data-fm-composer] .fm-compose-actions button {
+  width:44px;height:44px;min-height:44px;min-width:44px;display:inline-grid;place-items:center;
+  flex:none;padding:0;border-radius:50%;box-shadow:none;
+}
+body.v-site form[data-fm-composer] .fm-compose-actions button.fm-mic {
+  color:var(--compose-ink);background:transparent;border:1px solid transparent;
+}
+body.v-site form[data-fm-composer] .fm-compose-actions button.fm-mic[hidden] {display:none}
+body.v-site form[data-fm-composer] .fm-compose-actions button.fm-mic:is(:hover,:focus-visible,[aria-pressed="true"]) {
+  color:var(--compose-accent);border-color:currentColor;background:transparent;
+}
+body.v-site form[data-fm-composer] .fm-compose-actions button svg {width:22px;height:22px;display:block}
+body.v-site form[data-fm-composer] .fm-compose-actions .fm-send:disabled {opacity:.65;cursor:default}
+body.v-site form[data-fm-composer] .fm-compose-actions button:focus-visible {outline:2px solid var(--compose-accent);outline-offset:2px}

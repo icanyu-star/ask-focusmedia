@@ -1,0 +1,171 @@
+/* Shared edition palette. Gold is the brand mark and a fine detail; cobalt is the interactive colour. */
+html[data-edition="porcelain-blue"] {
+  color-scheme:light;
+  --pc-paper:#fbfaf7; --pc-white:#fff; --pc-wash:#edf2f7;
+  --pc-ink:#142e4d; --pc-copy:#435573; --pc-link:#1745ba; --pc-lapis:#174cc4;
+  --pc-line:#cbd5e4; --pc-edge:#8094b0; --pc-deep:#102c57;
+  --pc-gold:#bc8c28; --pc-onblue:#fff; --pc-ice:#dce8ff;
+  --ob-base:var(--pc-paper); --ob-panel:var(--pc-white); --ob-raised:var(--pc-wash);
+  --ob-ink:var(--pc-ink); --ob-copy:var(--pc-copy); --ob-link:var(--pc-link); --ob-logo:var(--pc-gold);
+  --ob-rule:var(--pc-line); --ob-edge:var(--pc-edge); --ob-ivory:#eaf0fa; --ob-dark:var(--pc-ink);
+  color:var(--pc-ink); background:var(--pc-paper); accent-color:var(--pc-link);
+}
+html[data-edition="porcelain-blue"] .v-site :focus-visible,html[data-edition="porcelain-blue"] body:not(.v-site) :focus-visible {outline:2px solid #285dcd;outline-offset:3px}
+html[data-edition="porcelain-blue"] ::selection {color:white;background:#204fba}
+html[data-edition="porcelain-blue"] body.v-site .v-header,html[data-edition="porcelain-blue"] body.v-site.v-page-home .v-header {
+  background:var(--pc-white);color:var(--pc-ink);border-color:var(--pc-line);
+}
+html[data-edition="porcelain-blue"] body.v-site .v-header :is(.v-desknav a,.v-editions a,.v-language,.v-menu-btn,.v-employee) {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] body.v-site .v-header :is(.v-editions a.is-selected,.v-desknav a:is(:hover,:focus-visible,[aria-current])) {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] body.v-site .v-header .v-menu-btn i {background:currentColor}
+html[data-edition="porcelain-blue"] body.v-site #v-mobile-nav {background:var(--pc-white);border-color:var(--pc-line);color:var(--pc-ink);box-shadow:0 16px 32px #16345618}
+html[data-edition="porcelain-blue"] body.v-site #v-mobile-nav :is(a,button) {color:var(--pc-ink);border-color:var(--pc-line)}
+html[data-edition="porcelain-blue"] body.v-site #v-mobile-nav a[aria-current] {color:var(--pc-link);background:var(--pc-wash);border-left-color:var(--pc-gold)}
+html[data-edition="porcelain-blue"] body.v-site .v-footer,html[data-edition="porcelain-blue"] .v-site:not(:is(.v-page-home,.v-page-visual-review)) .v-footer {
+  --ia-space:#122d53;background:#122d53;color:white;border-color:#1e477d;
+}
+html[data-edition="porcelain-blue"] body.v-site .v-footer .v-foot-main :is(p,a) {color:#f8faff}
+html[data-edition="porcelain-blue"] body.v-site .v-footer .v-foot-main a:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#f2c05b}
+html[data-edition="porcelain-blue"] body.v-site .v-footer :is(.v-foot-base,.v-photo-credit) {color:#d6e1f1;border-color:#496587}
+html[data-edition="porcelain-blue"] .v-site .v-modal {box-shadow:0 18px 65px #17325a2b}
+html[data-edition="porcelain-blue"] .v-site:not(.v-page-home) :is(.mk-copy,.pr-hero,.cw-lead-copy,.cw-briefhead,.cw-source,.nr-index,.nr-story) h1 {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .v-site :is(.v-primary,.pr-primary,.pp-submit button,.cw-btn:not(.cw-quiet)),html[data-edition="porcelain-blue"] .v-site .campaign-brief .v-primary {
+  color:white!important;background:var(--pc-link);border-color:var(--pc-link);
+}
+html[data-edition="porcelain-blue"] .v-site :is(.v-primary,.pr-primary,.pp-submit button,.cw-btn:not(.cw-quiet)):hover {color:white;background:#103a94}
+html[data-edition="porcelain-blue"] .v-site :is(.v-row-link,.v-contact article>a):hover {color:#103a94}
+html[data-edition="porcelain-blue"] .v-site :is(input,textarea,select,option),html[data-edition="porcelain-blue"] .v-site .net-filter :is(input,select),
+html[data-edition="porcelain-blue"] .v-site .net-share :is(button,input),html[data-edition="porcelain-blue"] .v-site .cw-filters select,
+html[data-edition="porcelain-blue"] .v-page-investors :is(.sc-field select,.sc-search input,.sc-pagination button),html[data-edition="porcelain-blue"] .pp-page #property-form :is(input,select,textarea,option),
+html[data-edition="porcelain-blue"] .pp-page .pp-market-strip select {color-scheme:light}
+
+/* Market directory uses a night-sky stage and a daylight reading surface. */
+html[data-edition="porcelain-blue"] .v-page-network .net-hero {
+  --ia-light:#f7fbff;--ia-muted:#d5e1f5;--ia-space:#102d58;
+  background:radial-gradient(ellipse at 75% 35%,#213f69,#183457 48%,#10274a 85%);color:#fff;
+}
+html[data-edition="porcelain-blue"] .net-hero :is(.net-title h1,.net-active h2,.net-active h3,.net-active .np-kicker,.net-tabs button[aria-pressed=true]) {color:white}
+html[data-edition="porcelain-blue"] .net-hero :is(.net-intro,.net-deck,.net-tabs button,.net-title>.np-kicker,.net-rail-bar,.net-list-screen a small) {color:#d8e4f7}
+html[data-edition="porcelain-blue"] .net-hero :is(.net-view,.net-list-screen,.net-rail-bar button) {background:#15365f;border-color:#7191b7;color:white}
+html[data-edition="porcelain-blue"] .net-hero :is(.net-view button,.net-list-screen a) {color:#edf4ff}
+html[data-edition="porcelain-blue"] .net-hero .net-view button[aria-pressed=true],html[data-edition="porcelain-blue"] .net-hero .net-list-screen a[aria-current=true] {background:#f8fbff;color:#173863;border-color:white}
+html[data-edition="porcelain-blue"] .net-hero .net-list-screen a[aria-current=true] small {color:#365578}
+html[data-edition="porcelain-blue"] .net-hero .net-active::before {background:linear-gradient(90deg,#0d2443f7,#122c48cf 48%,#132d4538)}
+html[data-edition="porcelain-blue"] .net-hero .net-active .np-btn {color:#fff!important;border-bottom-color:#e7b655}
+html[data-edition="porcelain-blue"] .net-hero :is(.net-tabs,.net-rail) {border-color:#577499}
+html[data-edition="porcelain-blue"] .net-directory :is(.net-filter,.net-profile) {background:white;border-color:var(--pc-line);color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .net-directory :is(.net-options,.net-cities) a[aria-current=true] {background:var(--pc-link);color:white;border-color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .net-directory .net-options a[aria-current=true] small {color:#edf4ff}
+html[data-edition="porcelain-blue"] .plus-directory-scope,html[data-edition="porcelain-blue"] .mp-feature figcaption,html[data-edition="porcelain-blue"] .mp-product-proof figcaption {color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] .plus-recovery>:is(a,button),html[data-edition="porcelain-blue"] [data-sc-empty] button {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-information .net-contact h3 {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .mp-story {background:var(--pc-wash);color:var(--pc-ink);border-color:var(--pc-line)}
+html[data-edition="porcelain-blue"] .mp-heading {border-color:var(--pc-gold)}
+html[data-edition="porcelain-blue"] :is(.mp-heading h2,.mp-activation h3) {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] :is(.mp-heading>p,.mp-label,.mp-activation dd,.mp-story a,.mp-team a) {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] :is(.mp-copy>p:not(.mp-label),.mp-activation header>p:not(.mp-label),.mp-activation dt) {color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] :is(.mp-feature img,.mp-activation,.mp-activation dl>div) {border-color:var(--pc-line)}
+html[data-edition="porcelain-blue"] .mk-detail #network-figures {background:var(--pc-wash);color:var(--pc-ink);border-color:var(--pc-line)}
+html[data-edition="porcelain-blue"] .mk-detail #network-figures :is(h2,dt,.fs-metric-value,.fs-metric-value small) {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .mk-detail #network-figures .fs-foot {color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] .mk-detail #network-figures a {color:var(--pc-link)}
+
+/* Text-first media cards, press and case work. Retain full-colour photography. */
+html[data-edition="porcelain-blue"] .pr-root .pr-hero-photo.mp-product-proof {color:var(--pc-ink);background:var(--pc-white);border-color:var(--pc-line);border-bottom-color:var(--pc-gold)}
+html[data-edition="porcelain-blue"] .pr-root .mp-product-proof>figcaption {background:white;color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] .pr-root .mp-format {color:var(--pc-ink);background:#e8effa;border-top-color:#b3c3da}
+html[data-edition="porcelain-blue"] .pr-root .mp-format strong {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .pr-root .mp-format :is(span,p) {color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] .pr-root .mp-format a {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .v-site :is(.ms-cover,.ms-tone-1,.ms-tone-2,.ms-tone-3) {
+  --edge:#7193c0;--light:#b7975a;background:linear-gradient(118deg,#183b66,#213f64 64%,#2f5075);color:#fff;
+}
+html[data-edition="porcelain-blue"] .v-site .ms-frame,html[data-edition="porcelain-blue"] .v-site .ms-frame video {background:#123155}
+html[data-edition="porcelain-blue"] .v-site .ms-caption small {color:#dbe8f8}
+html[data-edition="porcelain-blue"] .v-site :is(.cw-lead-story,.cw-metric) {--cw-dim:#dbe8fa;--cw-gold:#eed18c;background:#153562;color:#fff;border-color:#34567e;border-top-color:var(--pc-gold)}
+html[data-edition="porcelain-blue"] .v-site .cw-card:is(:hover,:focus-visible) {background:#f0f4fc;border-color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .v-site .cw .cw-source-raw {background:white}
+html[data-edition="porcelain-blue"] .v-site .nr-row:hover {background:#eef3fc}
+html[data-edition="porcelain-blue"] .v-site .nr-body {color:var(--pc-ink)}
+
+/* Image-backed mastheads support white lettering. Existing packaged photos are retained. */
+html[data-edition="porcelain-blue"] :is(.v-site .ht-hero,.v-page-investors .sc-ir-hero::before,.v-page-about .v-city-head,.v-page-contact .v-city-head) {
+  background-color:#12335e;background-blend-mode:normal;box-shadow:none;
+}
+html[data-edition="porcelain-blue"] .v-site:not(.v-page-home) :is(.ht-hero-in,.sc-ir-top,.v-city-head,.pp-hero-inner,.net-title) h1,
+html[data-edition="porcelain-blue"] .v-site :is(.v-city-head>div>p,.ht-hero-in p,.sc-ir-top .sc-ticker b) {color:#fff}
+html[data-edition="porcelain-blue"] .v-page-investors .sc-ir-top .sc-report-feature {background:#f6f9ff;border-color:#c4d0e1;color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .v-page-investors .sc-ir-top .sc-report-feature :is(h2,p,small) {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .v-page-investors .sc-report-feature .sc-report-year {color:var(--pc-link);border-color:var(--pc-line)}
+html[data-edition="porcelain-blue"] .v-page-investors .sc-ir-top .sc-report-feature .sc-button {color:white;background:var(--pc-link)}
+html[data-edition="porcelain-blue"] .v-page-investors .sc-ir-top .sc-report-feature .sc-button:hover {background:#123c93}
+html[data-edition="porcelain-blue"] .pp-page .pp-hero::after {background:linear-gradient(90deg,#0e2850f7,#16365cde 43%,#19314f3b 83%)}
+html[data-edition="porcelain-blue"] .pp-page .pp-regions {background:white;border-color:var(--pc-edge)}
+html[data-edition="porcelain-blue"] .pp-page .pp-regions button[aria-pressed=true],html[data-edition="porcelain-blue"] .pp-page .pp-review a {background:var(--pc-link);color:white}
+html[data-edition="porcelain-blue"] .pp-page .pp-controls button[aria-pressed=true] {background:var(--pc-wash);color:var(--pc-link);border-color:var(--pc-link)}
+
+/* An input surface should still read as writable in either header or footer context. */
+html[data-edition="porcelain-blue"] body.v-site form.v-askbox[data-fm-composer],html[data-edition="porcelain-blue"] body.v-site #ac-form[data-fm-composer] {
+  --compose-ink:var(--pc-ink);--compose-muted:var(--pc-copy);--compose-accent:var(--pc-link);
+  color:var(--pc-ink);background:white;border:1px solid var(--pc-edge);box-shadow:0 3px 12px #17345609;
+}
+html[data-edition="porcelain-blue"] body.v-site form[data-fm-composer]:focus-within {border-color:var(--pc-link);outline:2px solid #4476d557;outline-offset:1px}
+html[data-edition="porcelain-blue"] body.v-site form[data-fm-composer] .fm-compose-actions .fm-send,
+html[data-edition="porcelain-blue"] body.v-site #ac-form[data-fm-composer] #ac-send {background:var(--pc-link);color:#fff;border-color:var(--pc-link)}
+html[data-edition="porcelain-blue"] body.v-site form[data-fm-composer] .fm-compose-actions .fm-mic {color:var(--pc-ink);background:transparent;border-color:transparent}
+html[data-edition="porcelain-blue"] body.v-site form[data-fm-composer] .fm-compose-actions .fm-mic:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--pc-link);background:var(--pc-wash);border-color:var(--pc-edge)}
+
+/* Lightweight archive and library pages share the display theme. */
+html[data-edition="porcelain-blue"] body:not(.v-site) :is(main input,main select,.lib-search>div,.lib-search input) {color-scheme:light}
+html[data-edition="porcelain-blue"] body:not(.v-site) :is(main button,.lib-tabs a[aria-current],.lib-files a:first-child) {color:white;background:var(--pc-link);border-color:var(--pc-link)}
+html[data-edition="porcelain-blue"] body:not(.v-site) :is(main h1,.page-hero h1,.lib-item h1) {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] body:not(.v-site) :is(.lib-card:hover,.lib-row:hover) {background:var(--pc-wash)}
+
+/* Blue controls belong to the same astronomical stage as the globe. */
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] :is(.gg-find,.gg-tools,.gg-card,.gg-credit[open],.gg-near select) {background:#102a4b;color:#fff;border-color:#6886aa}
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] :is(.gg-hint,.gg-credit div,.gg-day-row,.gg-card-copy span) {color:#dbe7f6}
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] :is(.gg-find select,.gg-tools button,.gg-credit summary) {color:#f6f9ff}
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] .gg-tools button+button::before {background:#6682a4}
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] .gg-point-tip {background:#102d50;color:#fff;border-color:#d9b76f}
+html[data-edition="porcelain-blue"] .net-hero .gg[data-material] :is(.gg-touch-mode,.gg-card a,.gg-credit a) {color:#f0d18e}
+
+/* Chapters embedded in the China market profile share the main reading surface. */
+html[data-edition="porcelain-blue"] .mk-detail .fm-editorial,html[data-edition="porcelain-blue"] .mk-detail .fm-networks.fm-editorial,html[data-edition="porcelain-blue"] .mk-detail .fm-digital.fm-editorial {
+  --fm-ink:var(--ink);--fm-soft:var(--muted);--fm-ice:var(--pc-link);--fm-line:var(--rule);
+  color:var(--ink);background:var(--paper);border-color:var(--rule);
+}
+html[data-edition="porcelain-blue"] .mk-detail .fm-networks .fm-network-list h3,html[data-edition="porcelain-blue"] .mk-detail .fm-campaign h3 {color:var(--ink)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-networks :is(.fm-lead,.fm-network-list li>p),html[data-edition="porcelain-blue"] .mk-detail .fm-intro-film p {color:var(--muted)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-networks :is(.fm-hook,.fm-text-links a),html[data-edition="porcelain-blue"] .mk-detail :is(.fm-product a,.fm-campaign a,.fm-campaign-heading a) {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail .wm-compact {color:var(--ink);background:var(--pc-wash);border-color:var(--rule)}
+html[data-edition="porcelain-blue"] .mk-detail .wm-compact p {color:var(--muted)}
+html[data-edition="porcelain-blue"] .mk-detail .wm-compact :is(.wm-compact-link,li a) {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail section.wm-world {color:var(--ink);background:var(--paper)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital .film-keywords {border-color:var(--rule)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital .film-keywords button {color:var(--ink)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital .film-keywords button:is(:hover,:focus-visible,[aria-pressed=true]) {color:#fff;background:var(--pc-link);box-shadow:inset 0 -2px var(--gold)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital .film-keywords button:nth-child(5) {border-color:var(--rule)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital :is(.fm-capability-notes,.fm-data-return) {color:var(--muted)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-digital .fm-capability-notes strong {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-campaigns.fm-editorial {background:var(--pc-wash);color:var(--ink)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-campaign {background:white;color:var(--ink);border-color:var(--rule);border-top-color:var(--gold)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-campaign :is(header p,footer small,dd) {color:var(--muted)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-campaign :is(.fm-campaign-stat,dt) {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-campaign dl>div,html[data-edition="porcelain-blue"] .mk-detail .fm-digital :is(.fm-product,.fm-digital-foot) {border-color:var(--rule)}
+html[data-edition="porcelain-blue"] .mk-detail .gs-panel:is(.gs-cases,.gs-press,.gs-history,.gs-investors) {
+  --gs-white:var(--ink);--gs-muted:var(--muted);--gs-gold:var(--pc-link);--gs-line:var(--rule);
+  color:var(--ink);background:var(--paper);border-color:var(--rule);
+}
+html[data-edition="porcelain-blue"] .mk-detail .gs-press.gs-panel,html[data-edition="porcelain-blue"] .mk-detail .gs-investors.gs-panel {background:var(--pc-wash)}
+html[data-edition="porcelain-blue"] .mk-detail .gs-history .gs-origin time,html[data-edition="porcelain-blue"] .mk-detail .gs-history .gs-years time {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail .gs-press .gs-dispatches h3 {color:var(--ink)}
+html[data-edition="porcelain-blue"] .mk-detail .home-property,html[data-edition="porcelain-blue"] .mk-detail .home-closing-ask {background:var(--surface);color:var(--ink);border-color:var(--rule)}
+
+html[data-edition="porcelain-blue"] .mk-detail .fm-editorial a:hover,html[data-edition="porcelain-blue"] .mk-detail .fm-network-film summary:hover {color:var(--pc-deep)}
+html[data-edition="porcelain-blue"] .mk-detail .gs-investors .gs-caption {color:var(--muted)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-network-goal,html[data-edition="porcelain-blue"] .mk-detail .fm-digital-foot h3 {color:var(--pc-link)}
+
+html[data-edition="porcelain-blue"] .mk-detail .fm-product h3 {color:var(--pc-ink)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-editorial a {color:var(--pc-link)}
+html[data-edition="porcelain-blue"] .mk-detail .fm-product p {color:var(--pc-copy)}
+html[data-edition="porcelain-blue"] .mk-detail .home-property a {color:var(--pc-link)}

@@ -1,0 +1,86 @@
+/* Obsidian & Gold. The type and working globe share the black-glass field. */
+body.v-site.v-page-home {
+  --space:#101213; --surface:#1b1d1d; --raised:#272929; --paper:#101213;
+  --ink:#f7f4ec; --navy:#f7f4ec; --muted:#d0cdc7; --gold:#d09400;
+  --gold-light:#ddbc79; --rule:#505250; --line:var(--rule);
+  background:var(--space); color:var(--ink);
+}
+body.v-site.v-page-home .v-header {color:var(--ink);background:#101213;border-color:#424443}
+body.v-page-home .v-header .v-desknav a,body.v-page-home .v-header .v-tools .v-menu-btn {color:#f7f4ec}
+body.v-page-home .v-editions a,body.v-page-home .v-header .v-employee {color:#d0cdc7}
+body.v-page-home .v-editions a.is-selected {color:#f0d9a8}
+body.v-page-home .v-header .v-menu-btn i {background:#f7f4ec}
+body.v-site.v-page-home #v-mobile-nav {background:#1b1d1d;color:var(--ink);border-color:var(--rule);box-shadow:0 12px 23px #0006}
+body.v-page-home #v-mobile-nav :is(a,button) {color:var(--ink);border-color:var(--rule)}
+body.v-page-home #v-mobile-nav a[aria-current] {color:#f0d9a8;background:#292925}
+.v-page-home .group-lead {
+  color:#f7f4ec;
+  background:radial-gradient(ellipse 43% 74% at 77% 30%,#363636 1%,#212324 42%,#101213 96%);
+}
+.v-page-home .group-lead::after {
+  background-image:url("cbd-obsidian-desktop.svg");
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 13%);
+}
+.v-page-home .group-lead h1,.v-page-home .group-lead h1 .gl-number {color:#ddb364}
+.v-page-home .group-lead :is(.gl-copy,.gl-kicker,.listing-quote,.listing-source) {color:#d0cdc7}
+.v-page-home .group-lead :is(.listing-code,.listing-value strong) {color:#f7f4ec}
+.v-page-home .gl-intro .gl-market-link {color:#eddfbf}
+.v-page-home .gl-ask.v-hero-ask>label {color:#f7f4ec}
+.v-page-home .gl-ask.v-hero-ask>label::before {background:#eddfbf}
+.v-page-home .gl-ask .v-askbox,.v-page-home .home-closing-ask .v-askbox {background:#1c1e20;border-color:#595b5b;color:#f7f4ec;box-shadow:none}
+.v-page-home :is(.gl-ask,.home-closing-ask) .v-askbox input {color:#f7f4ec}
+.v-page-home :is(.gl-ask,.home-closing-ask) .v-askbox input::placeholder {color:#d0cdc7}
+.v-page-home :is(.gl-ask,.home-closing-ask) .v-askbox button {background:#e6e1d5;color:#191b1c;border-color:#e6e1d5}
+body.v-site .gg[data-material] {--gg-gold:#e9bf69;--gg-edge:#68655e;color:#f7f4ec}
+body.v-site .gg[data-material] :is(.gg-find,.gg-tools,.gg-card,.gg-credit[open],.gg-near select) {background:#202222;color:#f7f4ec;border-color:#595b5b}
+body.v-site .gg[data-material] :is(.gg-find select,.gg-tools button,.gg-reticle,.gg-credit summary) {color:#f7f4ec}
+body.v-site .gg[data-material] :is(.gg-hint,.gg-card-copy span,.gg-credit div) {color:#d0cdc7}
+body.v-site .gg[data-material] .gg-tools button+button::before {background:#595b5b}
+body.v-site .gg[data-material] :is(.gg-card a,.gg-credit a) {color:#edc581}
+body.v-site .gg[data-material] .gg-point-tip {background:#191b1b;color:#f7f4ec;border-color:#986e32}
+#network-explorer .gg-poster {transform:scale(1.25)}
+
+:is(.v-page-home,.mk-detail) #network-figures {color:#202221;background:#edeae2;border-color:#b8b7ad}
+:is(.v-page-home,.mk-detail) #network-figures :is(.fs-heading h2,.fs-metric dt,.gl-strength-pair a>span,.fs-foot a) {color:#202221}
+:is(.v-page-home,.mk-detail) #network-figures :is(.fs-metric-value,.fs-metric-value small,.gl-strength-pair strong,.gl-strength-pair small,.gl-strength-pair i) {color:#202221}
+:is(.v-page-home,.mk-detail) #network-figures :is(.fs-metric-note,.fs-foot) {color:#4d514f}
+:is(.v-page-home,.mk-detail) #network-figures .fs-heading::after {background:#b8b7ad}
+:is(.v-page-home,.mk-detail) #network-figures :is(.fs-metric,.gl-strength-pair a+a) {border-color:#b8b7ad}
+
+:is(.v-page-home,.mk-detail) :is(.fm-editorial,.fm-networks.fm-editorial,.fm-digital.fm-editorial) {
+  --fm-ink:#f7f4ec;--fm-soft:#d0cdc7;--fm-ice:#ddbc79;--fm-line:#505250;
+  color:var(--fm-ink);background:#101213;border-color:var(--fm-line);
+}
+:is(.v-page-home,.mk-detail) :is(.fm-networks .fm-network-list h3,.fm-campaign h3,.fm-product h3) {color:#f7f4ec}
+:is(.v-page-home,.mk-detail) .fm-networks :is(.fm-lead,.fm-network-list li>p),
+:is(.v-page-home,.mk-detail) .fm-intro-film p {color:#d0cdc7}
+:is(.v-page-home,.mk-detail) :is(.fm-editorial a,.fm-product a,.fm-campaign a,.fm-campaign-heading a,.fm-network-goal,.fm-digital-foot h3) {color:#ddbc79}
+:is(.v-page-home,.mk-detail) .fm-networks :is(.fm-hook,.fm-text-links a) {color:#ddbc79}
+:is(.v-page-home,.mk-detail) :is(.fm-editorial a:hover,.fm-network-film summary:hover) {color:#f9dfaa}
+:is(.v-page-home,.mk-detail) .wm-compact {background:#202220;color:#f7f4ec;border-color:#505250}
+:is(.v-page-home,.mk-detail) .wm-compact p {color:#d0cdc7}
+:is(.v-page-home,.mk-detail) .wm-compact :is(.wm-compact-link,li a) {color:#eddfbf}
+:is(.v-page-home,.mk-detail) section.wm-world {background:#101213;color:#f7f4ec}
+:is(.v-page-home,.mk-detail) .fm-digital .film-keywords button {color:#f7f4ec}
+:is(.v-page-home,.mk-detail) .fm-digital .film-keywords button:is(:hover,:focus-visible,[aria-pressed=true]) {color:#191b1c;background:#dfbf80;box-shadow:none}
+:is(.v-page-home,.mk-detail) .fm-digital :is(.fm-capability-notes,.fm-data-return,.fm-product p) {color:#d0cdc7}
+:is(.v-page-home,.mk-detail) .fm-digital .fm-capability-notes strong {color:#eddfbf}
+:is(.v-page-home,.mk-detail) .fm-campaigns.fm-editorial {background:#191b1c;color:#f7f4ec}
+:is(.v-page-home,.mk-detail) .fm-campaign {background:#202221;color:#f7f4ec;border-color:#565650;border-top-color:#ae873c}
+:is(.v-page-home,.mk-detail) .fm-campaign :is(header p,footer small,dd) {color:#d0cdc7}
+:is(.v-page-home,.mk-detail) .fm-campaign :is(.fm-campaign-stat,dt) {color:#ddb364}
+:is(.v-page-home,.mk-detail) .gs-panel:is(.gs-cases,.gs-press,.gs-history,.gs-investors) {
+  --gs-white:#f7f4ec;--gs-muted:#d0cdc7;--gs-gold:#ddbc79;--gs-line:#505250;
+  color:#f7f4ec;background:#101213;border-color:#505250;
+}
+:is(.v-page-home,.mk-detail) :is(.gs-press.gs-panel,.gs-investors.gs-panel,.home-property,.home-closing-ask) {background:#1b1d1d;color:#f7f4ec;border-color:#505250}
+:is(.v-page-home,.mk-detail) .gs-press .gs-dispatches h3 {color:#f7f4ec}
+:is(.v-page-home,.mk-detail) .gs-history :is(.gs-origin time,.gs-years time) {color:#ddb364}
+.v-page-home .group-projects p {color:#d0cdc7}
+@media(max-width:710px){
+  .v-page-home .group-lead {background:radial-gradient(ellipse 85% 48% at 55% 72%,#333435 0%,#141617 83%)}
+  .v-page-home .group-lead-layout {padding-bottom:24px}
+  .v-page-home .group-lead .gl-earth {background:transparent;margin-top:4px;padding:0}
+  .v-page-home .group-lead .gl-earth::before {background-image:url("cbd-obsidian-mobile.svg")}
+}

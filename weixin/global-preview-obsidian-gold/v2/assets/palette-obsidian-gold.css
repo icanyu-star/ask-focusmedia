@@ -1,0 +1,203 @@
+/* Last stylesheet in the black-gold edition, after the existing obsidian family.
+   Do not load porcelain-blue-home.css or porcelain-blue-inner.css in this edition. */
+html[data-palette="obsidian-gold"] {
+  color-scheme:dark;--og-base:#151819;--og-gold:#e8c982;--og-light:#f2e9d5;
+  --og-copy:#d0cbc0;--og-trim:#6f6553;--og-panel:#242625;
+}
+html[data-palette="obsidian-gold"] ::selection {color:#191b19;background:#ecd398}
+body.v-site.v-page-home .v-header {position:relative;inset:auto;color:#f3ecdd;background:var(--og-base);border-bottom:1px solid #41413a}
+body.v-site .v-header .v-desknav a:focus-visible,body.v-site :focus-visible {outline-color:var(--og-gold)}
+.og-home {background:var(--og-base);color:var(--og-light)}
+.og-stage {position:relative;isolation:isolate;overflow:hidden;background:#17191a}
+.og-stage-inner {min-height:clamp(405px,min(45vw,61svh),680px);display:flex;align-items:center;position:relative;z-index:1}
+.og-visual {position:absolute;inset:0 0 0 24%;z-index:0}
+.og-visual img {width:100%;height:100%;object-fit:cover;object-position:50% 64%;display:block}
+.og-visual::after {content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,#17191a 0%,#17191afa 4%,#17191ae8 10%,#17191a9e 20%,#17191a18 38%,transparent 52%)}
+.og-copy {max-width:42%;padding:clamp(26px,3.2vw,61px) 0;display:block;margin:0;border:0;background:none}
+.og-copy h1 {font:500 clamp(28px,3.55vw,66px)/1.01 "Helvetica Neue","PingFang SC",Arial,sans-serif;letter-spacing:-.046em;color:var(--og-light);margin:0}
+.og-amount,.og-cn-number,.og-evidence-inner dd {font-family:OGNumerals,Georgia,serif;font-weight:400}
+.og-amount {display:block;color:#efcf92;font-size:clamp(96px,min(13.8vw,22svh),235px);line-height:.86;letter-spacing:-.061em;margin-left:-.025em}
+.og-audience,.og-frequency,.og-cn-close {display:block}
+.og-audience {margin-top:.14em}
+.og-frequency {font-size:.55em;line-height:1.23;margin-top:.28em;letter-spacing:-.027em}
+.og-copy .og-cn-title {font-size:clamp(20px,2.2vw,42px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.og-cn-title b {color:#efd49a;letter-spacing:-.045em;font-style:normal}
+.og-cn-title .og-cn-number {font-size:clamp(98px,min(12.7vw,19svh),208px);line-height:.77;letter-spacing:-.038em}
+.og-cn-title .og-cn-unit {font:620 clamp(57px,6.5vw,120px)/.9 "PingFang SC","Microsoft YaHei",sans-serif;margin:0 .04em}
+.og-cn-close {font-weight:640;margin-top:.24em;letter-spacing:-.05em}
+.og-home .og-intro {max-width:26em;margin:clamp(15px,1.35vw,26px) 0;color:var(--og-copy);font-size:clamp(14px,1.24vw,20px);line-height:1.48}
+.og-actions,.og-home .pb-paths {display:flex;align-items:center;flex-wrap:wrap;gap:6px 23px}
+.og-actions a,.og-home .pb-paths a {display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:clamp(13px,1vw,17px);line-height:1.3;text-decoration:none;font-weight:620}
+.og-actions .op-primary {padding:9px 18px;background:#e4c17e;color:#1e201c;border:1px solid #e4c17e;border-radius:2px}
+.og-actions .op-primary:is(:hover,:focus-visible) {color:#161814;background:#f8d99d}
+.og-actions .op-secondary,.og-home .pb-paths a {color:#ede2ca;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#86775a}
+.og-actions .op-secondary:hover,.og-home .pb-paths a:hover {color:var(--og-gold)}
+.og-evidence-strip {background:var(--og-panel);border-top:1px solid #9c8860;border-bottom:1px solid #44453f}
+.og-evidence-inner {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:clamp(20px,4vw,83px);align-items:center;padding-block:clamp(10px,1vw,19px)}
+.v-page-home .og-evidence-inner .op-hero-evidence {display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(12px,2vw,37px);margin:0;width:100%;max-width:none}
+.og-evidence-inner .op-hero-evidence>div {display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:clamp(9px,1vw,23px);max-width:none;border:0;padding:0}
+.og-evidence-inner .op-hero-evidence dt {color:#d3d0c6;font-size:clamp(12px,1vw,17px);line-height:1.4;margin:0;max-width:14em;text-wrap:initial}
+.og-evidence-inner .op-hero-evidence dd {font-size:clamp(44px,4.1vw,76px);line-height:.98;letter-spacing:-.033em;margin:0;color:#f4ebd8;white-space:nowrap}
+.og-evidence-inner .op-hero-evidence small {font:500 .38em "Helvetica Neue","PingFang SC",sans-serif;margin:0 .05em;letter-spacing:0}
+.og-evidence-inner:lang(en) .op-hero-evidence small {font:inherit}
+body.v-site .og-home form.v-askbox[data-fm-composer],body.v-site .home-closing-ask form.v-askbox[data-fm-composer] {
+  --compose-ink:#f6f0e2;--compose-muted:#e0d9c8;--compose-accent:#edcf8d;
+  width:100%;max-width:none;min-height:94px;margin:0;gap:0;border:1px solid #a2967c;border-radius:14px;
+  padding:11px 12px 6px 16px;background:linear-gradient(125deg,#343633,#292c2a 88%);color:var(--compose-ink);box-shadow:none
+}
+body.v-site .og-home form[data-fm-composer] textarea,body.v-site .home-closing-ask form[data-fm-composer] textarea {min-height:2.55em;font-size:16px;line-height:1.3}
+body.v-site .og-home form[data-fm-composer] .fm-compose-actions,body.v-site .home-closing-ask form[data-fm-composer] .fm-compose-actions {gap:7px}
+body.v-site .og-home form[data-fm-composer] button.fm-send,body.v-site .home-closing-ask form[data-fm-composer] button.fm-send {background:var(--og-gold);color:#242622;border:0;opacity:1}
+body.v-site .og-home form[data-fm-composer] button.fm-mic,body.v-site .home-closing-ask form[data-fm-composer] button.fm-mic {color:#e9d3a2;background:transparent}
+body.v-site .og-home form[data-fm-composer]:focus-within {outline:2px solid #e8c982;outline-offset:2px}
+.og-source-row {padding:9px 0 12px}
+.og-home .pb-sources,.og-home .listing-quote,.og-home .listing-meta {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 17px}
+.og-home .pb-sources {justify-content:space-between}
+.v-site .og-home .listing-quote {width:auto;max-width:none;margin:0;padding:0;border:0}
+.og-home .listing-quote :is(a,span,strong,b,.listing-meta,.listing-value,.listing-source) {margin:0;color:var(--og-copy);font:500 clamp(11px,.86vw,14px)/1.5 "Helvetica Neue","PingFang SC",sans-serif}
+.og-home .listing-quote :is(strong,b) {font-weight:700;color:var(--og-light)}
+.og-home .op-metric-source {font-size:12px;line-height:1.5;margin:0;max-width:56em;color:var(--og-copy)}
+.og-home .op-metric-source :is(a,summary) {color:#e9d6ab}
+.og-home .op-metric-source[open] {flex-basis:100%}
+.og-home .pb-paths {gap:0 20px}.og-home .pb-paths a {font-weight:520}
+.pb-atlas {display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,1.15fr);align-items:center;margin:clamp(15px,2.2vw,36px) 0;overflow:visible;border:1px solid #5c584d;background:#202220}
+.pb-atlas-intro {padding:clamp(20px,3vw,46px)}.pb-atlas-intro .pb-market-copy {margin:0 0 15px;color:var(--og-copy);font-size:clamp(15px,1.3vw,21px)}
+.pb-atlas-intro .op-market-intro p {color:var(--og-light);font-size:clamp(18px,1.8vw,28px);line-height:1.42}
+.pb-atlas .pb-earth {color:#f2eee3;background:#161918;min-width:0;padding:8px clamp(8px,1.5vw,24px) 12px;scroll-margin-top:88px}
+.pb-earth .gg {margin:auto;max-width:475px}
+.pb-atlas~.op-markets-body {display:block}
+.pb-atlas~.op-markets-body .op-market-feature {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.pb-atlas~.op-markets-body .op-market-visual {height:clamp(185px,20vw,320px)}
+#market-directory {scroll-margin-top:90px}
+@media(min-width:731px) and (max-width:1050px) {
+ .og-evidence-inner .op-hero-evidence>div {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:3px}
+ .og-copy {max-width:45%}.og-actions {column-gap:13px}
+}
+@media(max-width:730px){
+ .og-stage {display:flex;flex-direction:column}
+ .og-stage-inner {min-height:0;display:block;order:0;width:100%;padding-inline:0}
+ .og-copy {max-width:none;padding:18px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:5px 8px}
+ .og-copy h1 {font-size:clamp(24px,6.8vw,37px);line-height:1.04}
+ .og-amount {font-size:clamp(58px,16vw,106px);line-height:.81}
+ .og-audience {margin-top:4px;font-size:.79em;display:inline}
+ .og-frequency {display:inline;font-size:.6em;line-height:1.25;margin-left:.18em;white-space:normal}
+ .og-copy .og-cn-title {font-size:clamp(16px,4.6vw,23px)}.og-cn-title .og-cn-number {font-size:clamp(61px,17vw,104px)}
+ .og-cn-title .og-cn-unit {font-size:clamp(36px,10vw,65px)}.og-cn-close {margin-top:4px}
+ .og-home .og-intro,.og-actions .op-secondary {display:none}
+ .og-actions {display:block}.og-actions .op-primary {font-size:12px;min-height:44px;padding:5px 0;gap:6px;color:#efd7a0;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+ .og-visual {position:relative;inset:auto;order:1;aspect-ratio:1.98;min-height:0}
+ .og-visual img {object-position:50% 58%}
+ .og-visual::after {background:linear-gradient(180deg,#17191a44,transparent 13%)}
+ .og-evidence-inner {display:flex;flex-direction:column;gap:12px;padding:12px 0}.og-composer {width:100%;order:-1}
+ .v-page-home .og-evidence-inner .op-hero-evidence {gap:12px;padding-block:4px}
+ .og-evidence-inner .op-hero-evidence>div {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px}
+ .og-evidence-inner .op-hero-evidence>div+div {border-left:1px solid #696354;padding-left:15px}
+ .og-evidence-inner .op-hero-evidence dd {font-size:clamp(32px,8.4vw,47px)}
+ .og-evidence-inner .op-hero-evidence dt {font-size:12px}
+ .og-source-row {padding:8px 0}
+ .og-home .pb-sources {gap:3px}
+ .og-home .pb-paths {column-gap:14px}
+ .og-home .pb-paths a {font-size:12px}
+ .pb-atlas {grid-template-columns:1fr}.pb-atlas-intro {padding:18px}.pb-earth .gg {max-width:435px}
+ .pb-atlas~.op-markets-body .op-market-visual {height:auto;min-height:155px}
+}
+
+/* Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:OGNumerals;font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+002E,U+0030-0039,U+006D}
+body.v-site .og-home form[data-fm-composer] .fm-compose-actions button.fm-send:disabled,
+body.v-site .home-closing-ask form[data-fm-composer] .fm-compose-actions button.fm-send:disabled {background:#ddbd7b;color:#26241e;opacity:1}
+@media(min-width:731px){.og-home:lang(en) .pb-paths a[href="#market-directory"],.og-home .pb-paths .pb-mobile-products{display:none}}
+@media(max-width:730px){.og-audience,.og-frequency{display:block}.og-frequency{margin:.12em 0 0;line-height:1.15}}

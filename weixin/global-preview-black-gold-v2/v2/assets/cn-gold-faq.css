@@ -72,6 +72,7 @@
 .cn-faq-answer .cn-faq-sources {margin-top: .85em; font-size: 13px; line-height: 1.7}
 .cn-faq-sources a {color: var(--cn-gold); text-decoration: underline; text-underline-offset: .2em}
 .cn-faq-sources a:focus-visible {outline: 2px solid var(--cn-gold); outline-offset: 2px}
+.cn-faq-answer .cn-faq-application {margin-top: .85em; color: var(--cn-text)}
 .cn-faq summary:focus-visible {outline: 2px solid var(--cn-gold); outline-offset: 2px}
 @media (hover: hover) {
   .cn-faq summary:hover {color: var(--cn-gold)}

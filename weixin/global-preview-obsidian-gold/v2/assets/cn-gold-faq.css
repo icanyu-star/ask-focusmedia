@@ -1,0 +1,80 @@
+.cn-faq {
+  padding-block: clamp(44px, 6.5vw, 96px);
+  scroll-margin-top: 90px;
+  background: var(--cn-ground);
+  color: var(--cn-text);
+  border-block: 1px solid var(--cn-line);
+}
+.cn-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.45fr);
+  gap: clamp(24px, 6vw, 94px);
+  align-items: start;
+}
+.cn-faq-head p {margin: 0; font-size: 14px; color: var(--cn-sub)}
+.cn-faq-head h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(28px, 3.4vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.cn-faq-head h2 span {color: var(--cn-gold); font-weight: 500; white-space: nowrap}
+.cn-faq-head .cn-faq-count {font-size: 13px}
+.cn-faq-topics {min-width: 0; border-top: 1px solid #a78a56}
+.cn-faq-topic {border-bottom: 1px solid var(--cn-line)}
+.cn-faq summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding-right: 28px;
+  overflow-wrap: anywhere;
+}
+.cn-faq summary::-webkit-details-marker {display: none}
+.cn-faq-topic > summary {padding-block: 17px}
+.cn-faq-topic > summary h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 580;
+  line-height: 1.55;
+}
+.cn-faq-topic > summary h3 small {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--cn-sub);
+  font-size: 12px;
+  font-weight: 400;
+}
+.cn-faq-topic > summary::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: calc(50% - 5px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--cn-gold);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.cn-faq-topic[open] > summary::after {top: calc(50% - 1px); transform: rotate(225deg)}
+.cn-faq-topic[open] > summary h3 {color: var(--cn-gold)}
+.cn-faq-list {margin: 0 0 18px; padding-left: clamp(12px, 1.7vw, 24px); border-left: 1px solid #77603d}
+.cn-faq-item + .cn-faq-item {border-top: 1px solid var(--cn-line)}
+.cn-faq-item > summary {padding-block: 13px; font-size: 15px; line-height: 1.65}
+.cn-faq-item > summary::after {position: absolute; right: 2px; top: 13px; color: var(--cn-gold); content: "+"}
+.cn-faq-item[open] > summary::after {content: "−"}
+.cn-faq-answer {max-width: 44em; padding: 0 22px 16px 0; color: var(--cn-sub); font-size: 15px; line-height: 1.85}
+.cn-faq-answer p {margin: 0 0 .5em; overflow-wrap: anywhere}
+.cn-faq-answer p:last-child {margin-bottom: 0}
+.cn-faq-answer strong {font-weight: 550; color: var(--cn-text)}
+.cn-faq summary:focus-visible {outline: 2px solid var(--cn-gold); outline-offset: 2px}
+@media (hover: hover) {
+  .cn-faq summary:hover {color: var(--cn-gold)}
+}
+@media (max-width: 760px) {
+  .cn-faq-layout {grid-template-columns: 1fr; gap: 24px}
+  .cn-faq-head h2 {margin-bottom: 10px}
+  .cn-faq-answer {padding-right: 0}
+}

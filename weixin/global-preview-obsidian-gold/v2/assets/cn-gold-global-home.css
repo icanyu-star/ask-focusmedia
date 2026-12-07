@@ -1,0 +1,85 @@
+.cn-world {
+  background: #191c1c;
+  color: var(--cn-text);
+  padding-block: clamp(38px, 5vw, 82px);
+  border-block: 1px solid var(--cn-line);
+}
+.cn-world-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-bottom: clamp(16px, 2vw, 28px);
+  border-bottom: 1px solid var(--cn-line);
+}
+.cn-world-heading h2 { margin: 0; color: var(--cn-text); font-size: clamp(28px, 3.3vw, 52px); line-height: 1.2; }
+.cn-world-heading a { color: var(--cn-gold); font-weight: 600; text-underline-offset: 4px; }
+.cn-world-atlas, .cn-world-compact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(24px, 3vw, 52px);
+  margin-top: clamp(18px, 2.5vw, 38px);
+}
+.cn-world-atlas { grid-template-areas: "lead globe" "directory globe"; grid-template-rows: auto 1fr; }
+.cn-world-compact { grid-template-areas: "lead directory"; }
+.cn-world .cn-world-lead {
+  grid-area: lead;
+  margin: 0;
+  max-width: 25em;
+  color: var(--cn-text);
+  font-size: clamp(16px, 1.5vw, 23px);
+  line-height: 1.65;
+}
+.cn-world-atlas .pb-earth {
+  grid-area: globe;
+  align-self: center;
+  min-width: 0;
+  width: 100%;
+  padding: 10px clamp(3px, 1vw, 18px) 16px;
+  background: #161918;
+  border: 1px solid var(--cn-line);
+}
+.cn-world-directory { grid-area: directory; min-width: 0; }
+.cn-world-atlas .cn-world-directory { margin-top: clamp(16px, 2vw, 30px); }
+.cn-world-region {
+  display: grid;
+  grid-template-columns: 3.25em minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--cn-line);
+  padding-block: 5px;
+}
+.cn-world-region h3 {
+  font-size: 13px;
+  line-height: 36px;
+  font-weight: 500;
+  color: var(--cn-gold);
+  margin: 0;
+}
+.cn-world-region ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 clamp(12px, 1.2vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cn-world-region li { display: block; padding: 0; margin: 0; }
+.cn-world-region a { display: inline-block; color: var(--cn-text); font-size: 15px; line-height: 36px; white-space: nowrap; }
+.cn-world-region a:is(:hover,:focus-visible) { color: var(--cn-gold); text-decoration: underline; text-underline-offset: 5px; }
+.cn-world-region sup { font-size: 11px; color: var(--cn-gold); padding-left: 2px; line-height: 0; }
+.cn-world-directory .cn-world-note { border-top: 1px solid var(--cn-line); padding-top: 10px; margin: 0; color: var(--cn-sub); font-size: 12px; }
+.cn-world-note span { color: var(--cn-gold); }
+/* The city photograph and its etched overlay share this layer. Keep the globe, pins and controls in focus. */
+body[data-cn-gold] #interactive-globe .cn-cbd { filter: blur(3.5px); opacity: .78; }
+body[data-cn-gold] #interactive-globe .cn-etched { opacity: .14; }
+@media (max-width: 760px) {
+  .cn-world-atlas, .cn-world-compact { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .cn-world-atlas { grid-template-areas: "lead" "globe" "directory"; }
+  .cn-world-compact { grid-template-areas: "lead" "directory"; }
+  .cn-world-atlas .cn-world-directory { margin: 0; }
+  .cn-world-region { padding-block: 1px; gap: 6px; }
+  .cn-world-region h3, .cn-world-region a { line-height: 44px; }
+  body[data-cn-gold] #interactive-globe .cn-cbd { filter: blur(2.5px); }
+}

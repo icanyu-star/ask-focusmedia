@@ -1,0 +1,9 @@
+.gg[data-local-earth] .gg-day-row{gap:.42em .65em;line-height:1.55;min-height:24px;padding-inline:4px;color:#e8dfcc;font-variant-numeric:tabular-nums}
+.gg[data-local-earth] .gg-zone-source{color:#cabfa9;font-size:.93em}
+.gg[data-local-earth] .gg-day-glyph{border-color:#9c8862}
+.gg[data-phase="白昼"] .gg-day-glyph{background:#e2bc79}
+.gg[data-phase="夜间"] .gg-day-glyph{background:#18212a}
+.gg[data-local-earth] [data-gg-action="home"]{font:1.45rem/1 system-ui,sans-serif}
+.gg[data-local-earth] .gg-credit[open]{z-index:8}
+.gg[data-local-earth]:not(.is-ready) .gg-poster{opacity:0}
+.gg[data-local-earth]:not(.is-ready) .gg-frame::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(ellipse at 37% 29%,#424746,#252c30 58%,#111719 88%);border:1px solid #77766c44;pointer-events:none}

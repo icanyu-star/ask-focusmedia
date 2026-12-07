@@ -1,0 +1,86 @@
+name: Refresh Focus Media closing market cap
+
+on:
+  schedule:
+    # Shanghai time, 16:30 and 17:30 on weekdays.
+    - cron: '30 8,9 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: Request a Pages rebuild even if the closing quote is unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-focus-media-close
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/
+            /weixin/global-preview*/index.html
+            /weixin/global-preview*/en/index.html
+            /weixin/global-preview*/v2/index.html
+            /weixin/global-preview*/en/v2/index.html
+            /weixin/global-preview*/v2/network/cn/index.html
+            /weixin/global-preview*/en/v2/network/china/index.html
+            /weixin/global-preview*/v2/assets/market-quote.json
+
+      - name: Verify the close and update published quote files
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin main
+            git checkout --detach FETCH_HEAD
+            python3 .github/scripts/sync_market_close.py
+            if git diff --quiet -- weixin; then
+              echo 'changed=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git add --update -- weixin
+            git commit -m 'Refresh Focus Media verified closing market cap'
+            if git push origin HEAD:refs/heads/main; then
+              echo 'changed=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # Another editor may have published since checkout. Regenerate from
+            # the new main so their changes stay in the resulting HTML.
+            if [[ "$attempt" != 3 ]]; then sleep 3; fi
+          done
+          echo 'Could not publish the closing quote after three push attempts.' >&2
+          exit 1
+
+      - name: Publish the snapshot to the existing Pages URLs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUOTE_CHANGED: ${{ steps.sync.outputs.changed }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: |
+          set -euo pipefail
+          if [[ "$QUOTE_CHANGED" == false && "$FORCE_REBUILD" != true ]]; then
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.commit, .status] | join(" ")')
+            if [[ "$latest" == "$(git rev-parse HEAD) built" ]]; then
+              echo 'The verified close is already published.'
+              exit 0
+            fi
+          fi
+          # Commits made with GITHUB_TOKEN do not automatically rebuild branch-based Pages.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

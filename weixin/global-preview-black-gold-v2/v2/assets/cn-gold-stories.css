@@ -13,9 +13,10 @@ body[data-cn-gold] .bc-section h2 {font-size:clamp(27px,3.2vw,52px);line-height:
 .bc-term,.bc-case {border-block-end:1px solid var(--cn-line)}
 .bc-section summary {cursor:pointer;list-style:none}
 .bc-section summary::-webkit-details-marker {display:none}
-.bc-term summary {display:grid;grid-template-columns:max-content minmax(0,1fr) 14px;gap:clamp(10px,1.4vw,24px);align-items:center;min-height:54px;padding:10px 0;color:var(--cn-text)}
+.bc-term summary {display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:clamp(10px,1.4vw,24px);align-items:center;min-height:54px;padding:10px 0;color:var(--cn-text)}
 .bc-term summary strong {font-size:17px;font-weight:600}
-.bc-term summary span,.bc-body-copy,.bc-case-copy p,.bc-products p,.bc-partners p {color:var(--cn-sub);font-size:clamp(15px,1.12vw,18px);line-height:1.75}
+.bc-term:not([open]) .bc-term-colon {display:none}
+.bc-body-copy,.bc-case-copy p,.bc-products p,.bc-partners p {color:var(--cn-sub);font-size:clamp(15px,1.12vw,18px);line-height:1.75}
 .bc-term summary i,.bc-case summary i {position:relative;justify-self:end;width:12px;height:12px}
 .bc-term summary i::before,.bc-term summary i::after,.bc-case summary i::before,.bc-case summary i::after {position:absolute;content:"";background:var(--cn-gold);inset:50% 0 auto;height:1px}
 .bc-term summary i::after,.bc-case summary i::after {transform:rotate(90deg)}
@@ -56,8 +57,7 @@ body[data-cn-gold] .bc-cases {background:#191c1c}
 .bc-product-pair a:hover>span {text-decoration:underline}
 @media (max-width:850px){
  .bc-method-grid {column-gap:22px}
- .bc-term summary {grid-template-columns:max-content minmax(0,1fr) 12px;gap:8px}
- .bc-term summary span {font-size:14px}
+ .bc-term summary {grid-template-columns:minmax(0,1fr) 12px;gap:8px}
  .bc-case summary {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 14px;gap:7px 16px}
  .bc-case-angle {grid-column:1;grid-row:2}
  .bc-result {grid-column:2;grid-row:1 / span 2}

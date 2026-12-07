@@ -1,0 +1,91 @@
+.of-founder {
+  --of-ink: #eeeae0;
+  --of-gold: #dbc08a;
+  color: var(--of-ink);
+  background: #171918;
+  border-block: 1px solid #655c4b;
+  padding: clamp(1.3rem,4vw,4rem);
+  margin-block: 1rem clamp(3rem,7vw,7rem);
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.85fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: clamp(1.5rem,5vw,6.5rem);
+}
+.of-founder figure { margin: 0; }
+.of-founder-portrait img {
+  display: block;
+  width: 100%;
+  max-width: 20.5rem;
+  height: auto;
+}
+.of-founder-portrait figcaption { margin-top: 1rem; }
+.of-founder-portrait figcaption strong { display: block; font-size: 1.4rem; }
+.of-founder-portrait figcaption span,
+.of-founder-clip figcaption { color: #c9bda8; line-height: 1.6; }
+.of-founder-story h2 {
+  color: var(--of-ink);
+  margin: 0;
+  font-size: clamp(1.8rem,3.4vw,3.4rem);
+  letter-spacing: -.035em;
+}
+.of-founder-story p {
+  color: var(--of-ink);
+  line-height: 1.75;
+  max-width: 44em;
+  margin: .7rem 0 1.45rem;
+}
+.of-founder-clip video, .of-product-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #101211;
+  object-fit: contain;
+}
+.of-transcript { margin-top: .6rem; }
+.of-transcript summary { color: var(--of-gold); cursor: pointer; }
+.of-transcript p { font-size: .94rem; }
+.of-founder-clip figcaption { font-size: .83rem; padding-top: .55rem; }
+.pr-hero-photo.of-product-clip, .pr-hero-photo.of-lobby {
+  display: flex;
+  flex-direction: column;
+  background: #1b1d1c;
+  padding: 0;
+  border: 1px solid #4e4a40;
+}
+.pr-hero-photo.of-lobby img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.of-smart-screen video {
+  width: 100%;
+  height: clamp(20rem,39vw,30rem);
+}
+.pr-hero-photo.of-product-clip figcaption {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  flex-wrap: wrap;
+  padding: .8rem 1rem;
+  color: #f1e7d4;
+  background: #20221f;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.of-product-clip figcaption span { color: #d4c8b4; }
+.of-card { background: #1b1d1c; }
+.of-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.of-card-smart-screen img { object-fit: contain; }
+.of-spec { padding-block: 1rem; margin-bottom: 1rem; }
+.of-spec span, .of-spec strong { display: inline-block; margin-right: .55rem; }
+.of-spec p { margin: .3rem 0; }
+.of-spec a { text-decoration: underline; text-underline-offset: .18em; }
+@media(max-width:620px) {
+  .of-founder { grid-template-columns: 1fr; }
+  .of-founder-portrait { display: flex; align-items: center; gap: 1.1rem; }
+  .of-founder-portrait img { width: 5.4rem; }
+  .of-founder-portrait figcaption { margin: 0; }
+  .of-smart-screen video { height: min(100vw,26rem); }
+}

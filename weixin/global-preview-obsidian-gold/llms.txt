@@ -1,0 +1,15 @@
+# Focus Media · 分众传媒
+
+> English global and Chinese domestic editions of the Focus Media website preview.
+
+## Pages and sources
+
+- [Global homepage](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/): Global elevator advertising and the market directory.
+- [International campaign questions](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/en/v2/#global-faq): Markets, formats, disclosed coverage, campaign examples and enquiries.
+- [Markets and local teams](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/en/v2/network/): Market profiles and availability.
+- [2026 interim report](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/en/library/item/m-c4bcfa113ecf6b171cfb/?page=9#p9): Page 9 documents elevator TV and poster counts as of 31 July 2026.
+- [News and case sources](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/en/v2/news/): Local campaigns with dated sources.
+- [中国站](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/v2/): 中国市场、五大生活圈媒体网络与数字化营销产品。
+- [中文品牌营销问答](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/v2/#faq): 50 个问题，含逐题引证。
+- [Full bilingual Q&A](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/llms-full.txt): The public answers and their original source links.
+- [Sitemap](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/sitemap.xml): Indexable pages in this edition.

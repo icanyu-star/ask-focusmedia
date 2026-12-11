@@ -46,3 +46,8 @@ According to the group's investor relations disclosure, its media network covere
 - [分众传媒 2026 年半年度报告，第 149 页](https://disc.static.szse.cn/disc/disk03/finalpage/2026-08-19/3cb7d235-3a06-4c58-a180-3e1f3a9364c6.PDF#page=149)
 - [分众关于钛镁时代 GEO 业务的披露](https://static.cninfo.com.cn/finalpage/2026-08-19/1225483151.PDF#page=5)
 - [钛镁AI 与 GEO 业务](https://taimeiai.com/)
+
+## International campaign questions
+
+- [Global campaign questions](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/en/v2/#global-faq) — Markets, formats, disclosed coverage and enquiries.
+- [Edition reading guide](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/llms.txt) — English and Chinese pages, reports and the full Q&A.

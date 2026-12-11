@@ -1,0 +1,15 @@
+.fm-global-guide{border-top:1px solid #48453d;background:#171918;color:#f2eee6}
+.fm-guide-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr);gap:clamp(2rem,6vw,6rem);padding-block:clamp(3rem,6vw,6rem)}
+.fm-global-guide h2{font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.05;margin:0;letter-spacing:-.035em}
+.fm-global-guide details{border-block-start:1px solid #625b4b}
+.fm-global-guide details:last-child{border-block-end:1px solid #625b4b}
+.fm-global-guide summary{cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.2rem 0;color:#f2eee6}
+.fm-global-guide summary::-webkit-details-marker{display:none}
+.fm-global-guide summary::after{content:'+';color:#e4bd76}
+.fm-global-guide details[open]>summary::after{content:'−'}
+.fm-global-guide h3{margin:0;font-family:inherit;font-size:1.06rem;font-weight:600;line-height:1.45}
+.fm-global-guide p{margin:0 0 .9rem;color:#d7d4cd;line-height:1.65}
+.fm-global-guide a{color:#ebc784;text-underline-offset:.2em}
+.fm-guide-sources{margin:1.4rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:.9rem}
+.fm-global-guide summary:focus-visible,.fm-global-guide a:focus-visible{outline:2px solid #ebc784;outline-offset:3px}
+@media(max-width:720px){.fm-guide-grid{grid-template-columns:1fr;gap:1.5rem}}

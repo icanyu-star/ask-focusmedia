@@ -2,6 +2,8 @@
 
 > English global and Chinese domestic editions of the Focus Media website preview.
 
+Focus Media reports a worldwide audience of 600 million people. Its 2026 interim report lists 2.672 million elevator displays and poster frames as of 31 July 2026 ([page 9](https://static.cninfo.com.cn/finalpage/2026-08-19/1225480000.PDF#page=9)).
+
 ## Pages and sources
 
 - [Global homepage](https://icanyu-star.github.io/ask-focusmedia/weixin/global-preview-obsidian-gold/): Global elevator advertising and the market directory.

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from market_quote import china_listing_quote, fetch_close
+from market_quote import SOURCE_URL, china_listing_quote, fetch_close
 
 
 PAGES = (
@@ -26,6 +26,29 @@ def render_close(html, quote):
         raise ValueError("Expected one dated listing quote on the page")
     if dates[0][2] > quote["as_of"]:
         raise ValueError("Refusing to replace a newer published closing date")
+    en = language[1] == "en"
+    price = quote["close_cny"]
+    if "data-stock-price" not in html:
+        marker = '<div class="listing-value">'
+        if html.count(marker) != 1:
+            raise ValueError("Expected one market-cap row")
+        price_label, unit = ("Closing price", "RMB/share") if en else ("收盘价", "元/股")
+        row = f'<div class="listing-value"><span>{price_label}</span> <strong data-stock-price>{price}</strong> {unit}</div>'
+        html = html.replace(marker, row + marker)
+    html, price_count = re.subn(r'(<strong data-stock-price>)[^<]*(</strong>)',
+                                lambda m: m[1] + price + m[2], html)
+    if price_count != 1:
+        raise ValueError("Expected one closing price on the page")
+    title = "View closing data" if en else "查看收盘行情"
+    html, source_count = re.subn(r'(<a class="listing-source" data-stock-source) href="[^"]+" title="[^"]+"',
+                                 lambda m: f'{m[1]} href="{quote["source_url"]}" title="{title}"', html)
+    if source_count != 1:
+        raise ValueError("Missing source link for the closing quote")
+    if 'data-stock-live' not in html:
+        live = "Latest quote" if en else "查看最新行情"
+        start = html.index('<a class="listing-source" data-stock-source')
+        end = html.index('</a>', start) + len('</a>')
+        html = html[:end] + f' <a class="listing-source" data-stock-live href="{SOURCE_URL}">{live} ↗</a>' + html[end:]
     label = (f"{when.day} {when:%b %Y}" if language[1] == "en"
              else f"{when.year}年{when.month}月{when.day}日")
     if amounts[0][2] == "billion":

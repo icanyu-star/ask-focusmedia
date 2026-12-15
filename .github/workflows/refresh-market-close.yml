@@ -2,8 +2,12 @@ name: Refresh Focus Media closing market cap
 
 on:
   schedule:
-    # Shanghai time, 16:30 and 17:30 on weekdays.
-    - cron: '30 8,9 * * 1-5'
+    # Shanghai time: after the close, later in the evening and before the next open.
+    # Stagger the runs so a delayed or skipped schedule can recover independently.
+    - cron: '17 7 * * 1-5'
+    - cron: '37 8 * * 1-5'
+    - cron: '47 10 * * 1-5'
+    - cron: '13 0 * * 1-5'
   workflow_dispatch:
     inputs:
       force_rebuild:
